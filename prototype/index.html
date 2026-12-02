@@ -372,7 +372,7 @@ function cycleOp(gid){
 }
 function colClick(gid){
   selGroup = gid;
-  document.querySelectorAll(".col").forEach(c=>c.classList.toggle("on", +c.dataset.gid===gid));
+  renderAll();
 }
 /* ---------- brick drag & drop: the label strip arms the drag (minus the
    × delete zone); rows take precise insertions, column bodies take appends ---------- */
@@ -635,7 +635,7 @@ function renderPalette(){
 }
 function toggleFam(fam){        // accordion: opening one family collapses the rest
   famOpen = famOpen===fam ? null : fam;
-  renderPalette();
+  renderAll();                  // full render: a switch-press may have skipped a blur close
 }
 function filterPal(v){
   palFilter = v; renderPalette();
@@ -685,7 +685,7 @@ function cellHTML(layer, li, f, it, grid){
   if(isEd && f.kind==="enum"){
     return `<div class="pc editing ${on?"on":""}" style="${style}" title="${tip}">
       <select id="cellEdit" onchange="commitValue(${layer.uid},'${f.id}',this.value)"
-        onblur="if(editing){editing=null;renderAll()}" onclick="event.stopPropagation()">
+        onblur="selectDone()" onclick="event.stopPropagation()">
         <option value="" disabled selected hidden>—</option>
         ${f.values.map(v=>`<option value="${v.v}" ${sel&&sel.val===v.v?"selected":""}>${v.l}</option>`).join("")}
       </select></div>`;
@@ -743,20 +743,23 @@ function pickField(uid, fid){       // enum: click opens in-place dropdown
 function pickValue(uid, fid){       // number / ipv4 / ipv6 / mac: click inputs in place
   event.stopPropagation(); selLayer=uid; editing={uid,fid}; renderAll();
 }
-function commitValue(uid, fid, raw){
+function storeValue(uid, fid, raw){   // validate + record a selection; caller renders
   raw = raw==null ? "" : (""+raw).trim();
   const layer = layerById(uid);
-  if(!raw || !layer){ editing=null; renderAll(); return; }
+  if(!raw || !layer) return;
   const f = ENTRIES[layer.eid].fields.find(x=>x.id===fid);
   const sel = {uid, fid, val:null, dispVal:null};
   if(f.kind==="enum"){ sel.val = +raw; sel.dispVal = (f.values.find(v=>v.v===+raw)||{l:raw}).l; }
-  else if(f.kind==="mac"){ sel.dispVal = raw; sel.val = mac2int(raw); if(isNaN(sel.val)){editing=null;renderAll();return;} }
-  else if(f.kind==="ipv4"){ sel.dispVal = raw; sel.val = ipv4val(raw); if(isNaN(sel.val)){editing=null;renderAll();return;} }
+  else if(f.kind==="mac"){ sel.dispVal = raw; sel.val = mac2int(raw); if(isNaN(sel.val)) return; }
+  else if(f.kind==="ipv4"){ sel.dispVal = raw; sel.val = ipv4val(raw); if(isNaN(sel.val)) return; }
   else if(f.kind==="ipv6"){ sel.dispVal = raw;
-    if(!ipv6words(raw)){ editing=null; renderAll(); return; } }
-  else { sel.dispVal = raw; sel.val = +raw; if(isNaN(sel.val)){editing=null;renderAll();return;} }
+    if(!ipv6words(raw)) return; }
+  else { sel.dispVal = raw; sel.val = +raw; if(isNaN(sel.val)) return; }
   sels = sels.filter(s=>!(s.uid===uid && s.fid===fid)); sels.push(sel);
   autoLink(uid, f);
+}
+function commitValue(uid, fid, raw){
+  storeValue(uid, fid, raw);
   editing=null; renderAll();
 }
 /* Successor linkage: a value that names the next protocol (EtherType, IP proto,
@@ -831,11 +834,34 @@ function cellKey(e){
   if(e.key==="Enter") commitValue(editing.uid, editing.fid, e.target.value);
   else if(e.key==="Escape"){ editing=null; renderAll(); }
 }
+/* Cell-to-cell switching: the browser fires blur (inside cellDone/selectDone,
+   which re-render) between mousedown and click, so the pending click lands on
+   a detached node and the user needs a second click to open the next field.
+   Track whether the current press started on an element with a click handler;
+   if so the blur path only updates state — that click's own handler renders
+   the swap (close old editor, open the new one) in a single pass. */
+let cellSwitch = false;
+document.addEventListener("mousedown", e => {
+  cellSwitch = !!e.target.closest("[onclick]");
+  setTimeout(() => { cellSwitch = false; }, 0);   // only the blur right after this press may see it
+});
 function cellDone(){
   if(!editing) return;
+  const uid = editing.uid, fid = editing.fid;
   const c = document.getElementById("cellEdit");
-  if(c && (""+c.value).trim()) commitValue(editing.uid, editing.fid, c.value);
-  else { editing=null; renderAll(); }
+  const raw = c ? (""+c.value).trim() : "";
+  if(cellSwitch){                       // keep the DOM: save silently, the pending
+    storeValue(uid, fid, raw);          // click renders the switch
+    editing=null; return;
+  }
+  editing=null;
+  if(raw) commitValue(uid, fid, raw); else renderAll();
+}
+function selectDone(){                  // enum dropdown blur: same switch-aware close
+  if(!editing) return;
+  editing=null;
+  if(cellSwitch) return;                // the pending click renders the swap
+  renderAll();
 }
 function layerHTML(st, s, i, ti, extra){
   const e = ENTRIES[s.eid], drill = ti>=0 && i>ti;
@@ -853,12 +879,13 @@ function layerHTML(st, s, i, ti, extra){
   </div>`;
 }
 function layerClick(uid){
-  // Selection only toggles highlight classes in place — no re-render,
-  // so an in-place editor opened by the same click never loses its node.
+  // Every click handler must end in a stack render: after a switch-press the
+  // blur path skipped its re-render, so this render closes the old editor
+  // while applying the selection.
   const inner = event.target.closest(".lrow");
   if(inner && +inner.dataset.uid !== uid) return;   // let the innermost row handle it
   selLayer = uid;
-  document.querySelectorAll(".lrow").forEach(r=>r.classList.toggle("sel", r.dataset.uid==uid));
+  renderAll();
 }
 function renderStack(){
   let html = "";
