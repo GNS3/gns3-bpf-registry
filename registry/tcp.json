@@ -1,0 +1,146 @@
+{
+  "id": "tcp",
+  "label": "TCP",
+  "rfc": [
+    "9293"
+  ],
+  "notes": "TCP header. Source and destination ports are matched with port primitives by the filter builder and are intentionally not fields. All other fields of the 20-byte base header are modelled. TCP options follow the base header and do not shift them. Data Offset and Reserved are two masked views of byte 12.",
+  "anchor": {
+    "header": "tcp",
+    "base": 0
+  },
+  "locator": [],
+  "headerLength": 20,
+  "fields": [
+    {
+      "id": "seq",
+      "label": "Sequence Number",
+      "offset": 4,
+      "size": 4,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 4294967295
+    },
+    {
+      "id": "ack",
+      "label": "Acknowledgment Number",
+      "offset": 8,
+      "size": 4,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 4294967295
+    },
+    {
+      "id": "data_offset",
+      "label": "Data Offset",
+      "offset": 12,
+      "size": 1,
+      "mask": "0xf0",
+      "shift": 4,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 15
+    },
+    {
+      "id": "reserved",
+      "label": "Reserved",
+      "offset": 12,
+      "size": 1,
+      "mask": "0x0f",
+      "shift": 0,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 15
+    },
+    {
+      "id": "flags",
+      "label": "Flags",
+      "offset": 13,
+      "size": 1,
+      "kind": "bitset",
+      "ref": "RFC 9293 \u00a73.1",
+      "bits": [
+        {
+          "mask": 1,
+          "label": "FIN"
+        },
+        {
+          "mask": 2,
+          "label": "SYN"
+        },
+        {
+          "mask": 4,
+          "label": "RST"
+        },
+        {
+          "mask": 8,
+          "label": "PSH"
+        },
+        {
+          "mask": 16,
+          "label": "ACK"
+        },
+        {
+          "mask": 32,
+          "label": "URG"
+        },
+        {
+          "mask": 64,
+          "label": "ECE"
+        },
+        {
+          "mask": 128,
+          "label": "CWR"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "label": "Window",
+      "offset": 14,
+      "size": 2,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 65535
+    },
+    {
+      "id": "checksum",
+      "label": "Checksum",
+      "offset": 16,
+      "size": 2,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 65535
+    },
+    {
+      "id": "urgptr",
+      "label": "Urgent Pointer",
+      "offset": 18,
+      "size": 2,
+      "kind": "number",
+      "ref": "RFC 9293 \u00a73.1",
+      "min": 0,
+      "max": 65535
+    }
+  ],
+  "excluded": [
+    {
+      "id": "src_port",
+      "offset": 0,
+      "length": 2,
+      "reason": "source port; the port/srcport primitives express it precisely"
+    },
+    {
+      "id": "dst_port",
+      "offset": 2,
+      "length": 2,
+      "reason": "destination port; the port/dstport primitives express it precisely"
+    }
+  ]
+}
