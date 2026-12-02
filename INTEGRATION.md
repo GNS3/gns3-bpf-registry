@@ -7,9 +7,9 @@ The registry is data. Consumers must validate it before activation and must neve
 Pin a tag; never fetch `main` in production.
 
 ```text
-https://raw.githubusercontent.com/yueguobin/gns3-bpf-registry/gns3-bpf-registry-v<date>/registry/manifest.json
-https://raw.githubusercontent.com/yueguobin/gns3-bpf-registry/gns3-bpf-registry-v<date>/schema/registry.schema.json
-https://raw.githubusercontent.com/yueguobin/gns3-bpf-registry/gns3-bpf-registry-v<date>/registry/<entry>.json
+https://raw.githubusercontent.com/gns3/gns3-bpf-registry/gns3-bpf-registry-v<date>/registry/manifest.json
+https://raw.githubusercontent.com/gns3/gns3-bpf-registry/gns3-bpf-registry-v<date>/schema/registry.schema.json
+https://raw.githubusercontent.com/gns3/gns3-bpf-registry/gns3-bpf-registry-v<date>/registry/<entry>.json
 ```
 
 1. Fetch the manifest.
@@ -48,4 +48,4 @@ Registry files are untrusted input until validated. Do not evaluate expressions 
 
 ## Repository location
 
-The source is currently `https://github.com/yueguobin/gns3-bpf-registry`. If the repository moves to the GNS3 organization, make the base URL configurable; the manifest and tags are the stable interface.
+The source is `https://github.com/gns3/gns3-bpf-registry`. Keep the base URL configurable in consumers; the manifest and tags are the stable interface.

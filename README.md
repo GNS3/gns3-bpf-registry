@@ -1,6 +1,6 @@
 # gns3-bpf-registry
 
-[![CI](https://github.com/yueguobin/gns3-bpf-registry/actions/workflows/ci.yml/badge.svg)](https://github.com/yueguobin/gns3-bpf-registry/actions/workflows/ci.yml)
+[![CI](https://github.com/gns3/gns3-bpf-registry/actions/workflows/ci.yml/badge.svg)](https://github.com/gns3/gns3-bpf-registry/actions/workflows/ci.yml)
 
 Versioned registry of protocol header field definitions for GNS3 BPF packet filters.
 
@@ -21,7 +21,7 @@ GNS3 users build packet filters from protocol fields such as TTL, TCP flags or t
 ## Consumer flow
 
 1. The server fetches `registry/manifest.json` from a release tag:
-   `https://raw.githubusercontent.com/yueguobin/gns3-bpf-registry/gns3-bpf-registry-v2026.11.15/registry/manifest.json`
+   `https://raw.githubusercontent.com/gns3/gns3-bpf-registry/gns3-bpf-registry-v2026.11.15/registry/manifest.json`
    (tags up to `registry-v2026.11.6` use the legacy `registry-v` name)
 2. It validates the manifest, verifies every file hash, validates each entry against the schema and re-checks compiled expressions with `tcpdump -d`.
 3. It activates the new version in a version directory and switches atomically, keeping the previous version for rollback. See [INTEGRATION.md](INTEGRATION.md).
@@ -30,7 +30,7 @@ The web UI uses the same entry files and the golden vectors as the cross-languag
 
 ## Visual calculator
 
-**<https://yueguobin.github.io/gns3-bpf-registry/>** — the BPF Expression Visual Calculator, a live prototype of the layer-stack filter builder specified in [docs/ui-contract.md](docs/ui-contract.md):
+**<https://gns3.github.io/gns3-bpf-registry/>** — the BPF Expression Visual Calculator, a live prototype of the layer-stack filter builder specified in [docs/ui-contract.md](docs/ui-contract.md):
 
 - protocol bricks are stacked like Lego from a palette grouped by encapsulation family (link / network / transport / tunnel / application);
 - every header renders as the textbook RFC diagram: a 32-bit word grid derived purely from each field's `offset`/`mask` (fields never wrap mid-field; wide fields get their own row);
