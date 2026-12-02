@@ -377,7 +377,7 @@ function colClick(gid){
 /* ---------- brick drag & drop: the label strip arms the drag (minus the
    × delete zone); rows take precise insertions, column bodies take appends ---------- */
 function armDrag(ev, row){
-  // Only the label strip starts a drag — cells must keep click/dblclick,
+  // Only the label strip starts a drag — cells must keep their click handlers,
   // and the padded × delete zone stays a pure click target: pressing it
   // deletes the brick instead of dragging it out from under the cursor.
   row.draggable = !!ev.target.closest(".lhead") && !ev.target.closest(".del");
@@ -680,7 +680,7 @@ function cellHTML(layer, li, f, it, grid){
     return `<div class="pc editing ${on?"on":""}" style="${style}" title="${tip}">
       <input id="cellEdit" value="${sel?sel.dispVal:""}" placeholder="${ph}" spellcheck="false"
         onkeydown="cellKey(event)" onblur="cellDone()"
-        onclick="event.stopPropagation()" ondblclick="event.stopPropagation()"></div>`;
+        onclick="event.stopPropagation()"></div>`;
   }
   if(isEd && f.kind==="enum"){
     return `<div class="pc editing ${on?"on":""}" style="${style}" title="${tip}">
@@ -702,7 +702,7 @@ function cellHTML(layer, li, f, it, grid){
     : `<span>${pb?pb+" ":""}${f.label}</span>${mini}${tmini}<span class="bw">${width}b</span>`;
   const act = f.kind==="enum"
     ? `onclick="pickField(${layer.uid},'${f.id}')"`
-    : ((f.kind==="bitset"||tog) ? "" : `ondblclick="pickValue(${layer.uid},'${f.id}')"`);
+    : ((f.kind==="bitset"||tog) ? "" : `onclick="pickValue(${layer.uid},'${f.id}')"`);
   return `<div class="pc ${isEd?"editing":""} ${on?"on":""}" style="${style}" ${act} title="${tip}">${lbl}</div>`;
 }
 function gridHTML(layer, li, e){
@@ -732,15 +732,15 @@ function gridHTML(layer, li, e){
   });
   return `<div class="pwrap"><div class="gut">${gut}</div><div class="pbody">${body}</div></div>`;
 }
-/* ---------- in-cell editing: dblclick inputs values, click opens dropdowns, letters toggle bits ---------- */
-function pickField(uid, fid){       // enum: single click opens in-place dropdown
+/* ---------- in-cell editing: one click opens the value control, letters toggle bits ---------- */
+function pickField(uid, fid){       // enum: click opens in-place dropdown
   event.stopPropagation(); selLayer=uid;
   const layer = layerById(uid); if(!layer) return;
   const f = ENTRIES[layer.eid].fields.find(x=>x.id===fid);
   if(f.kind==="enum") editing={uid,fid};
   renderAll();
 }
-function pickValue(uid, fid){       // number / ipv4 / ipv6 / mac: double click inputs in place
+function pickValue(uid, fid){       // number / ipv4 / ipv6 / mac: click inputs in place
   event.stopPropagation(); selLayer=uid; editing={uid,fid}; renderAll();
 }
 function commitValue(uid, fid, raw){
@@ -853,8 +853,8 @@ function layerHTML(st, s, i, ti, extra){
   </div>`;
 }
 function layerClick(uid){
-  // Layer selection must NOT re-render the tree: a rebuild between the two
-  // clicks of a double-click would land on a fresh node and kill dblclick.
+  // Selection only toggles highlight classes in place — no re-render,
+  // so an in-place editor opened by the same click never loses its node.
   const inner = event.target.closest(".lrow");
   if(inner && +inner.dataset.uid !== uid) return;   // let the innermost row handle it
   selLayer = uid;
