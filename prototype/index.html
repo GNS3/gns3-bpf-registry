@@ -162,6 +162,10 @@
   .chip.warn{border-color:#fde047; background:#fefce8}
   .chip.hint{border-color:#bae6fd; background:#f0f9ff}
   .expr{font-family:ui-monospace,monospace; background:#0f172a; color:#e2e8f0; border-radius:8px; padding:12px; font-size:13px; word-break:break-all; white-space:pre-wrap}
+  .exprwrap{position:relative}
+  .copybtn{position:absolute; top:8px; right:8px; z-index:1; background:#1e293b; border-color:#334155; color:#94a3b8; padding:2px 9px; font-size:12px; border-radius:6px}
+  .copybtn:hover{border-color:#64748b; color:#e2e8f0}
+  .copybtn.ok{border-color:#4ade80; color:#4ade80}
   .mode{display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; margin-left:8px; vertical-align:middle}
   .mode.native{background:#dcfce7; color:#166534}
   .mode.drill{background:#fee2e2; color:#991b1b}
@@ -196,7 +200,10 @@
 
     <div class="card">
       <h2 id="tSec3"></h2>
-      <div class="expr" id="expr"></div>
+      <div class="exprwrap">
+        <div class="expr" id="expr"></div>
+        <button id="copyBtn" class="copybtn" onclick="copyExpr()" style="display:none"></button>
+      </div>
       <div class="note" id="exprNote"></div>
     </div>
   </div>
@@ -229,6 +236,7 @@ function renderChrome(){
   document.getElementById("tSec1").textContent = T("sec1");
   document.getElementById("tSec2").textContent = T("sec2");
   document.getElementById("tSec3").textContent = T("sec3");
+  document.getElementById("copyBtn").textContent = T("copy");
   document.getElementById("tPal").textContent = T("pal");
   document.getElementById("langBtn").textContent = T("langOther");
   document.getElementById("foot").innerHTML =
@@ -941,6 +949,7 @@ function renderChips(){
 function renderExpr(){
   const ex = compile();
   document.getElementById("expr").textContent = ex ?? T("noneYet");
+  document.getElementById("copyBtn").style.display = ex ? "" : "none";
   const drill = groups.some(gr=>{
     const ti = tunnelIdx(gr.layers);
     return ti>=0 && gr.layers.some((l,i)=>i>ti && sels.some(s=>s.uid===l.uid));
@@ -951,6 +960,32 @@ function renderExpr(){
   document.getElementById("exprNote").textContent = ex ? (groups.some(gr=>tunnelIdx(gr.layers)>=0)
     ? T("noteDrill")
     : T("noteNative")) : "";
+}
+/* Copy button on the expression block: clipboard API where it exists
+   (github.io, localhost — both secure contexts), execCommand fallback
+   for plain-HTTP LAN demos. Partial selection stays untouched: the
+   button copies the whole expression, the mouse selects inside it. */
+let copyTimer=null;
+function copyExpr(){
+  renderAll();   // a switch-press may have skipped a blur close; this render applies it
+  const ex = compile();
+  if(!ex) return;
+  const flash = () => {
+    const b = document.getElementById("copyBtn");
+    b.classList.add("ok"); b.textContent = T("copied");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(()=>{ b.classList.remove("ok"); b.textContent = T("copy"); }, 1500);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(ex).then(flash, ()=>copyFallback(ex, flash));
+  else copyFallback(ex, flash);
+}
+function copyFallback(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta); done();
 }
 /* Localize chrome before the registry arrives: title, section headers,
    language button and the empty-state expression text paint immediately;
