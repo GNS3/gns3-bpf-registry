@@ -1,0 +1,5290 @@
+{
+  "vectorVersion": 1,
+  "vectors": [
+    {
+      "name": "ah-spi-0x12345678",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "spi",
+          "value": 305419896
+        }
+      ],
+      "expect": "ip proto 51 and ip[24:4] == 305419896"
+    },
+    {
+      "name": "ah-seq-1",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "seq",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 51 and ip[28:4] == 1"
+    },
+    {
+      "name": "ah-next-header-ipv4",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "next_header",
+          "value": 4
+        }
+      ],
+      "expect": "ip proto 51 and ip[20:1] == 4"
+    },
+    {
+      "name": "ah-next-header-tcp",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "next_header",
+          "value": 6
+        }
+      ],
+      "expect": "ip proto 51 and ip[20:1] == 6"
+    },
+    {
+      "name": "ah-payload-length-2",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "payload_length",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 51 and ip[21:1] == 2"
+    },
+    {
+      "name": "ah-reserved-0",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 51 and ip[22:2] == 0"
+    },
+    {
+      "name": "ah-spi-and-seq",
+      "entry": "ah",
+      "select": [
+        {
+          "field": "spi",
+          "value": 305419896
+        },
+        {
+          "field": "seq",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 51 and ip[24:4] == 305419896 and ip[28:4] == 1"
+    },
+    {
+      "name": "arp-opcode-request",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 1
+        }
+      ],
+      "expect": "arp[6:2] == 0x1"
+    },
+    {
+      "name": "arp-opcode-reply",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 2
+        }
+      ],
+      "expect": "arp[6:2] == 0x2"
+    },
+    {
+      "name": "arp-htype-ethernet",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "htype",
+          "value": 1
+        }
+      ],
+      "expect": "arp[0:2] == 1"
+    },
+    {
+      "name": "arp-ptype-ipv4",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "ptype",
+          "value": 2048
+        }
+      ],
+      "expect": "arp[2:2] == 2048"
+    },
+    {
+      "name": "arp-hlen-6",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "hlen",
+          "value": 6
+        }
+      ],
+      "expect": "arp[4:1] == 6"
+    },
+    {
+      "name": "arp-plen-4",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "plen",
+          "value": 4
+        }
+      ],
+      "expect": "arp[5:1] == 4"
+    },
+    {
+      "name": "arp-sender-ip",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "sender_ip",
+          "value": "192.0.2.10"
+        }
+      ],
+      "expect": "arp[14:4] == 0xc000020a"
+    },
+    {
+      "name": "arp-target-ip",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "target_ip",
+          "value": "192.0.2.20"
+        }
+      ],
+      "expect": "arp[24:4] == 0xc0000214"
+    },
+    {
+      "name": "arp-sender-mac",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "sender_mac",
+          "value": "02:00:00:00:00:01"
+        }
+      ],
+      "expect": "(arp[8:4] == 0x2000000 and arp[12:2] == 0x1)"
+    },
+    {
+      "name": "arp-target-mac",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "target_mac",
+          "value": "02:00:00:00:00:03"
+        }
+      ],
+      "expect": "(arp[18:4] == 0x2000000 and arp[22:2] == 0x3)"
+    },
+    {
+      "name": "arp-gratuitous",
+      "entry": "arp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 1
+        },
+        {
+          "field": "sender_ip",
+          "value": "192.0.2.10"
+        },
+        {
+          "field": "target_ip",
+          "value": "192.0.2.10"
+        }
+      ],
+      "expect": "arp[6:2] == 0x1 and arp[14:4] == 0xc000020a and arp[24:4] == 0xc000020a"
+    },
+    {
+      "name": "bfd-init",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "state",
+          "value": 2
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0xc0) == 0x80"
+    },
+    {
+      "name": "bfd-up",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "state",
+          "value": 3
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0xc0) == 0xc0"
+    },
+    {
+      "name": "bfd-down",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "state",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0xc0) == 0x40"
+    },
+    {
+      "name": "bfd-admin-down",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "state",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0xc0) == 0x0"
+    },
+    {
+      "name": "bfd-poll",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Poll"
+          ]
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0x20) == 0x20"
+    },
+    {
+      "name": "bfd-final",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Final"
+          ]
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0x10) == 0x10"
+    },
+    {
+      "name": "bfd-demand",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Demand"
+          ]
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0x2) == 0x2"
+    },
+    {
+      "name": "bfd-auth-present",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Auth Present"
+          ]
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0x4) == 0x4"
+    },
+    {
+      "name": "bfd-poll-final",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Poll",
+            "Final"
+          ]
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0x30) == 0x30"
+    },
+    {
+      "name": "bfd-version-1",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[8:1] & 0xe0) == 0x20"
+    },
+    {
+      "name": "bfd-diag-control-time-expired",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "diag",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[8:1] & 0x1f) == 0x1"
+    },
+    {
+      "name": "bfd-diag-path-down",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "diag",
+          "value": 5
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[8:1] & 0x1f) == 0x5"
+    },
+    {
+      "name": "bfd-detect-mult-3",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "detect_mult",
+          "value": 3
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[10:1] == 3"
+    },
+    {
+      "name": "bfd-length-24",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "length",
+          "value": 24
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[11:1] == 24"
+    },
+    {
+      "name": "bfd-my-discriminator",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "my_discriminator",
+          "value": 305419896
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[12:4] == 305419896"
+    },
+    {
+      "name": "bfd-your-discriminator",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "your_discriminator",
+          "value": 3735928559
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[16:4] == 3735928559"
+    },
+    {
+      "name": "bfd-min-tx-100ms",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "min_tx_interval",
+          "value": 100000
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[20:4] == 100000"
+    },
+    {
+      "name": "bfd-min-rx-100ms",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "min_rx_interval",
+          "value": 100000
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[24:4] == 100000"
+    },
+    {
+      "name": "bfd-echo-rx-50ms",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "echo_rx_interval",
+          "value": 50000
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and udp[28:4] == 50000"
+    },
+    {
+      "name": "bfd-init-my-discr",
+      "entry": "bfd",
+      "select": [
+        {
+          "field": "state",
+          "value": 2
+        },
+        {
+          "field": "my_discriminator",
+          "value": 305419896
+        }
+      ],
+      "expect": "(udp port 3784 or udp port 4784) and (udp[9:1] & 0xc0) == 0x80 and udp[12:4] == 305419896"
+    },
+    {
+      "name": "bgp-length-keepalive",
+      "entry": "bgp",
+      "select": [
+        {
+          "field": "length",
+          "value": 19
+        }
+      ],
+      "expect": "tcp port 179 and tcp[36:2] == 19"
+    },
+    {
+      "name": "bgp-type-keepalive",
+      "entry": "bgp",
+      "select": [
+        {
+          "field": "type",
+          "value": 4
+        }
+      ],
+      "expect": "tcp port 179 and tcp[38:1] == 0x4"
+    },
+    {
+      "name": "bgp-type-update",
+      "entry": "bgp",
+      "select": [
+        {
+          "field": "type",
+          "value": 2
+        }
+      ],
+      "expect": "tcp port 179 and tcp[38:1] == 0x2"
+    },
+    {
+      "name": "cdp-version-2",
+      "entry": "cdp",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ether proto 8192 and ether[14:1] == 2"
+    },
+    {
+      "name": "cdp-ttl-180",
+      "entry": "cdp",
+      "select": [
+        {
+          "field": "ttl",
+          "value": 180
+        }
+      ],
+      "expect": "ether proto 8192 and ether[15:1] == 180"
+    },
+    {
+      "name": "cdp-ttl-120",
+      "entry": "cdp",
+      "select": [
+        {
+          "field": "ttl",
+          "value": 120
+        }
+      ],
+      "expect": "ether proto 8192 and ether[15:1] == 120"
+    },
+    {
+      "name": "cdp-checksum",
+      "entry": "cdp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ether proto 8192 and ether[16:2] == 4660"
+    },
+    {
+      "name": "cdp-v2-ttl-180",
+      "entry": "cdp",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        },
+        {
+          "field": "ttl",
+          "value": 180
+        }
+      ],
+      "expect": "ether proto 8192 and ether[14:1] == 2 and ether[15:1] == 180"
+    },
+    {
+      "name": "dhcp-op-bootrequest",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "op",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[8:1] == 0x1"
+    },
+    {
+      "name": "dhcp-op-bootreply",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "op",
+          "value": 2
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[8:1] == 0x2"
+    },
+    {
+      "name": "dhcp-htype-ethernet",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "htype",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[9:1] == 1"
+    },
+    {
+      "name": "dhcp-hlen-6",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "hlen",
+          "value": 6
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[10:1] == 6"
+    },
+    {
+      "name": "dhcp-hops-10",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "hops",
+          "value": 10
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[11:1] == 10"
+    },
+    {
+      "name": "dhcp-xid-956560166",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "xid",
+          "value": 956560166
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[12:4] == 956560166"
+    },
+    {
+      "name": "dhcp-secs-100",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "secs",
+          "value": 100
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[16:2] == 100"
+    },
+    {
+      "name": "dhcp-flags-broadcast",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Broadcast"
+          ]
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and (udp[18:2] & 0x8000) == 0x8000"
+    },
+    {
+      "name": "dhcp-broadcast-discover",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "op",
+          "value": 1
+        },
+        {
+          "field": "flags",
+          "flags": [
+            "Broadcast"
+          ]
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[8:1] == 0x1 and (udp[18:2] & 0x8000) == 0x8000"
+    },
+    {
+      "name": "dhcp-op-bootrequest-vlan-100",
+      "entry": "dhcp",
+      "vlan": 100,
+      "select": [
+        {
+          "field": "op",
+          "value": 1
+        }
+      ],
+      "expect": "vlan 100 and (udp port 67 or udp port 68) and udp[8:1] == 0x1"
+    },
+    {
+      "name": "dhcp-yiaddr-offer",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "yiaddr",
+          "value": "192.0.2.50"
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[24:4] == 0xc0000232"
+    },
+    {
+      "name": "dhcp-ciaddr-renewing",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "ciaddr",
+          "value": "192.0.2.1"
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[20:4] == 0xc0000201"
+    },
+    {
+      "name": "dhcp-siaddr-server",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "siaddr",
+          "value": "192.0.2.1"
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[28:4] == 0xc0000201"
+    },
+    {
+      "name": "dhcp-giaddr-relay",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "giaddr",
+          "value": "10.0.0.1"
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and udp[32:4] == 0xa000001"
+    },
+    {
+      "name": "dhcp-chaddr-client",
+      "entry": "dhcp",
+      "select": [
+        {
+          "field": "chaddr_mac",
+          "value": "02:00:00:00:00:01"
+        }
+      ],
+      "expect": "(udp port 67 or udp port 68) and (udp[36:4] == 0x2000000 and udp[40:2] == 0x1)"
+    },
+    {
+      "name": "dhcpv6-solicit",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x1"
+    },
+    {
+      "name": "dhcpv6-advertise",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 2
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x2"
+    },
+    {
+      "name": "dhcpv6-request",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 3
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x3"
+    },
+    {
+      "name": "dhcpv6-renew",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 5
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x5"
+    },
+    {
+      "name": "dhcpv6-reply",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 7
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x7"
+    },
+    {
+      "name": "dhcpv6-release",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 8
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x8"
+    },
+    {
+      "name": "dhcpv6-information-request",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 11
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0xb"
+    },
+    {
+      "name": "dhcpv6-transaction-id",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "transaction_id",
+          "value": 1193046
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and (udp[8:4] & 0xffffff) == 0x123456"
+    },
+    {
+      "name": "dhcpv6-solicit-trid",
+      "entry": "dhcpv6",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 1
+        },
+        {
+          "field": "transaction_id",
+          "value": 1193046
+        }
+      ],
+      "expect": "(udp port 546 or udp port 547) and udp[8:1] == 0x1 and (udp[8:4] & 0xffffff) == 0x123456"
+    },
+    {
+      "name": "dns-id-0x1234",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "transaction_id",
+          "value": 4660
+        }
+      ],
+      "expect": "udp port 53 and udp[8:2] == 4660"
+    },
+    {
+      "name": "dns-qr-query",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "qr",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x80) == 0x0"
+    },
+    {
+      "name": "dns-qr-response",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "qr",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x80) == 0x80"
+    },
+    {
+      "name": "dns-opcode-standard-query",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x78) == 0x0"
+    },
+    {
+      "name": "dns-opcode-notify",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 4
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x78) == 0x20"
+    },
+    {
+      "name": "dns-opcode-update",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 5
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x78) == 0x28"
+    },
+    {
+      "name": "dns-aa-authoritative",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "aa",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x4) == 0x4"
+    },
+    {
+      "name": "dns-tc-truncated",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "tc",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x2) == 0x2"
+    },
+    {
+      "name": "dns-rd-recursion-desired",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "rd",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[10:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "dns-ra-recursion-available",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "ra",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0x80) == 0x80"
+    },
+    {
+      "name": "dns-z-zero",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "z",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0x40) == 0x0"
+    },
+    {
+      "name": "dns-ad-authentic-data",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "ad",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0x20) == 0x20"
+    },
+    {
+      "name": "dns-cd-checking-disabled",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "cd",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0x10) == 0x10"
+    },
+    {
+      "name": "dns-rcode-noerror",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "rcode",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0xf) == 0x0"
+    },
+    {
+      "name": "dns-rcode-servfail",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "rcode",
+          "value": 2
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0xf) == 0x2"
+    },
+    {
+      "name": "dns-rcode-nxdomain",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "rcode",
+          "value": 3
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0xf) == 0x3"
+    },
+    {
+      "name": "dns-rcode-refused",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "rcode",
+          "value": 5
+        }
+      ],
+      "expect": "udp port 53 and (udp[11:1] & 0xf) == 0x5"
+    },
+    {
+      "name": "dns-qdcount-1",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "qdcount",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and udp[12:2] == 1"
+    },
+    {
+      "name": "dns-ancount-1",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "ancount",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and udp[14:2] == 1"
+    },
+    {
+      "name": "dns-nscount-1",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "nscount",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and udp[16:2] == 1"
+    },
+    {
+      "name": "dns-arcount-1",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "arcount",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and udp[18:2] == 1"
+    },
+    {
+      "name": "dns-rec-query-id",
+      "entry": "dns",
+      "select": [
+        {
+          "field": "transaction_id",
+          "value": 4660
+        },
+        {
+          "field": "qr",
+          "value": 0
+        },
+        {
+          "field": "rd",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 53 and udp[8:2] == 4660 and (udp[10:1] & 0x80) == 0x0 and (udp[10:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "eapol-start",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34958 and ether[15:1] == 0x1"
+    },
+    {
+      "name": "eapol-logoff",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "type",
+          "value": 2
+        }
+      ],
+      "expect": "ether proto 34958 and ether[15:1] == 0x2"
+    },
+    {
+      "name": "eapol-key",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "type",
+          "value": 3
+        }
+      ],
+      "expect": "ether proto 34958 and ether[15:1] == 0x3"
+    },
+    {
+      "name": "eapol-eap-packet",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "type",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34958 and ether[15:1] == 0x0"
+    },
+    {
+      "name": "eapol-mka",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "type",
+          "value": 5
+        }
+      ],
+      "expect": "ether proto 34958 and ether[15:1] == 0x5"
+    },
+    {
+      "name": "eapol-announcement-generic",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "type",
+          "value": 6
+        }
+      ],
+      "expect": "ether proto 34958 and ether[15:1] == 0x6"
+    },
+    {
+      "name": "eapol-version-2004",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ether proto 34958 and ether[14:1] == 0x2"
+    },
+    {
+      "name": "eapol-body-length-0",
+      "entry": "eapol",
+      "select": [
+        {
+          "field": "body_length",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34958 and ether[16:2] == 0"
+    },
+    {
+      "name": "eigrp-version-2",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 88 and ip[20:1] == 2"
+    },
+    {
+      "name": "eigrp-opcode-hello",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 5
+        }
+      ],
+      "expect": "ip proto 88 and ip[21:1] == 0x5"
+    },
+    {
+      "name": "eigrp-checksum-0x1234",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 88 and ip[22:2] == 4660"
+    },
+    {
+      "name": "eigrp-flags-init",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "INIT"
+          ]
+        }
+      ],
+      "expect": "ip proto 88 and (ip[24:4] & 0x1) == 0x1"
+    },
+    {
+      "name": "eigrp-sequence-10",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "sequence",
+          "value": 10
+        }
+      ],
+      "expect": "ip proto 88 and ip[28:4] == 10"
+    },
+    {
+      "name": "eigrp-acknowledgment-10",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "acknowledgment",
+          "value": 10
+        }
+      ],
+      "expect": "ip proto 88 and ip[32:4] == 10"
+    },
+    {
+      "name": "eigrp-vrid-unicast",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "vrid",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 88 and ip[36:2] == 0"
+    },
+    {
+      "name": "eigrp-asn-100",
+      "entry": "eigrp",
+      "select": [
+        {
+          "field": "asn",
+          "value": 100
+        }
+      ],
+      "expect": "ip proto 88 and ip[38:2] == 100"
+    },
+    {
+      "name": "esp-spi-0x12345678",
+      "entry": "esp",
+      "select": [
+        {
+          "field": "spi",
+          "value": 305419896
+        }
+      ],
+      "expect": "ip proto 50 and ip[20:4] == 305419896"
+    },
+    {
+      "name": "esp-seq-1",
+      "entry": "esp",
+      "select": [
+        {
+          "field": "seq",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 50 and ip[24:4] == 1"
+    },
+    {
+      "name": "ethernet-ethertype-ipv4",
+      "entry": "ethernet",
+      "select": [
+        {
+          "field": "ether_type",
+          "value": 2048
+        }
+      ],
+      "expect": "ether[12:2] == 0x800"
+    },
+    {
+      "name": "ethernet-ethertype-arp",
+      "entry": "ethernet",
+      "select": [
+        {
+          "field": "ether_type",
+          "value": 2054
+        }
+      ],
+      "expect": "ether[12:2] == 0x806"
+    },
+    {
+      "name": "frag6-offset-154",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "fragment_offset",
+          "value": 154
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[42:2] & 0xfff8) == 0x4d0"
+    },
+    {
+      "name": "frag6-offset-0",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "fragment_offset",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[42:2] & 0xfff8) == 0x0"
+    },
+    {
+      "name": "frag6-more-fragments-1",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "more_fragments",
+          "value": 1
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[43:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "frag6-more-fragments-0",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "more_fragments",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[43:1] & 0x1) == 0x0"
+    },
+    {
+      "name": "frag6-identification-305419896",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "identification",
+          "value": 305419896
+        }
+      ],
+      "expect": "ip6 proto 44 and ip6[44:4] == 305419896"
+    },
+    {
+      "name": "frag6-next-header-icmpv6",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "next_header",
+          "value": 58
+        }
+      ],
+      "expect": "ip6 proto 44 and ip6[40:1] == 0x3a"
+    },
+    {
+      "name": "frag6-reserved-0",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 44 and ip6[41:1] == 0"
+    },
+    {
+      "name": "frag6-res-0",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "res",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[43:1] & 0x6) == 0x0"
+    },
+    {
+      "name": "frag6-first-fragment",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "fragment_offset",
+          "value": 0
+        },
+        {
+          "field": "more_fragments",
+          "value": 1
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[42:2] & 0xfff8) == 0x0 and (ip6[43:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "frag6-last-fragment",
+      "entry": "frag6",
+      "select": [
+        {
+          "field": "fragment_offset",
+          "value": 154
+        },
+        {
+          "field": "more_fragments",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 44 and (ip6[42:2] & 0xfff8) == 0x4d0 and (ip6[43:1] & 0x1) == 0x0"
+    },
+    {
+      "name": "geneve-vni-100",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "vni",
+          "value": 100
+        }
+      ],
+      "expect": "udp port 6081 and (udp[12:4] & 0xffffff00) == 0x6400"
+    },
+    {
+      "name": "geneve-vni-0",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "vni",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 6081 and (udp[12:4] & 0xffffff00) == 0x0"
+    },
+    {
+      "name": "geneve-transparent-ethernet",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 25944
+        }
+      ],
+      "expect": "udp port 6081 and udp[10:2] == 0x6558"
+    },
+    {
+      "name": "geneve-inner-ipv4",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 2048
+        }
+      ],
+      "expect": "udp port 6081 and udp[10:2] == 0x800"
+    },
+    {
+      "name": "geneve-inner-ipv6",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 34525
+        }
+      ],
+      "expect": "udp port 6081 and udp[10:2] == 0x86dd"
+    },
+    {
+      "name": "geneve-oam",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "oam",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 6081 and (udp[9:1] & 0x80) == 0x80"
+    },
+    {
+      "name": "geneve-critical",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "critical",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 6081 and (udp[9:1] & 0x40) == 0x40"
+    },
+    {
+      "name": "geneve-version-0",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "version",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 6081 and (udp[8:1] & 0xc0) == 0x0"
+    },
+    {
+      "name": "geneve-option-length-0",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "option_length",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 6081 and (udp[8:1] & 0x3f) == 0x0"
+    },
+    {
+      "name": "geneve-reserved",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 6081 and (udp[9:1] & 0x3f) == 0x0"
+    },
+    {
+      "name": "geneve-reserved2",
+      "entry": "geneve",
+      "select": [
+        {
+          "field": "reserved2",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 6081 and udp[15:1] == 0"
+    },
+    {
+      "name": "glbp-version-1",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 3222 and udp[8:1] == 1"
+    },
+    {
+      "name": "glbp-group-1",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "group",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 3222 and udp[10:2] == 1"
+    },
+    {
+      "name": "glbp-group-1023",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "group",
+          "value": 1023
+        }
+      ],
+      "expect": "udp port 3222 and udp[10:2] == 1023"
+    },
+    {
+      "name": "glbp-unknown1-0",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "unknown1",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 3222 and udp[9:1] == 0"
+    },
+    {
+      "name": "glbp-unknown1-1",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "unknown1",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 3222 and udp[9:1] == 1"
+    },
+    {
+      "name": "glbp-unknown2-0",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "unknown2",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 3222 and udp[12:2] == 0"
+    },
+    {
+      "name": "glbp-owner",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "owner_id",
+          "value": "02:00:00:00:00:0a"
+        }
+      ],
+      "expect": "udp port 3222 and (udp[14:4] == 0x2000000 and udp[18:2] == 0xa)"
+    },
+    {
+      "name": "glbp-group-1-owner",
+      "entry": "glbp",
+      "select": [
+        {
+          "field": "group",
+          "value": 1
+        },
+        {
+          "field": "owner_id",
+          "value": "02:00:00:00:00:0a"
+        }
+      ],
+      "expect": "udp port 3222 and udp[10:2] == 1 and (udp[14:4] == 0x2000000 and udp[18:2] == 0xa)"
+    },
+    {
+      "name": "gre-protocol-ipv4",
+      "entry": "gre",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 2048
+        }
+      ],
+      "expect": "ip proto 47 and ip[22:2] == 0x800"
+    },
+    {
+      "name": "gre-protocol-transparent-ethernet",
+      "entry": "gre",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 25944
+        }
+      ],
+      "expect": "ip proto 47 and ip[22:2] == 0x6558"
+    },
+    {
+      "name": "gre-checksum-present",
+      "entry": "gre",
+      "select": [
+        {
+          "field": "c_bit",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 47 and (ip[20:2] & 0x8000) == 0x8000"
+    },
+    {
+      "name": "gre-key-present",
+      "entry": "gre",
+      "select": [
+        {
+          "field": "k_bit",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 47 and (ip[20:2] & 0x2000) == 0x2000"
+    },
+    {
+      "name": "gre-sequence-present",
+      "entry": "gre",
+      "select": [
+        {
+          "field": "s_bit",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 47 and (ip[20:2] & 0x1000) == 0x1000"
+    },
+    {
+      "name": "gre-version-1",
+      "entry": "gre",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 47 and (ip[20:2] & 0x7) == 0x1"
+    },
+    {
+      "name": "gtp-gpdu",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 255
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0xff"
+    },
+    {
+      "name": "gtp-echo-request",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0x1"
+    },
+    {
+      "name": "gtp-echo-response",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 2
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0x2"
+    },
+    {
+      "name": "gtp-create-pdp-context-request",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 16
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0x10"
+    },
+    {
+      "name": "gtp-create-pdp-context-response",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 17
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0x11"
+    },
+    {
+      "name": "gtp-delete-pdp-context-request",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 25
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0x19"
+    },
+    {
+      "name": "gtp-delete-pdp-context-response",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 26
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[9:1] == 0x1a"
+    },
+    {
+      "name": "gtp-teid",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "teid",
+          "value": 287454020
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[12:4] == 287454020"
+    },
+    {
+      "name": "gtp-length-0",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "length",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and udp[10:2] == 0"
+    },
+    {
+      "name": "gtp-version-1",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and (udp[8:1] & 0xe0) == 0x20"
+    },
+    {
+      "name": "gtp-pt-gtp",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "pt",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and (udp[8:1] & 0x10) == 0x10"
+    },
+    {
+      "name": "gtp-reserved-0",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and (udp[8:1] & 0x8) == 0x0"
+    },
+    {
+      "name": "gtp-flags-clear",
+      "entry": "gtp",
+      "select": [
+        {
+          "field": "e_flag",
+          "value": 0
+        },
+        {
+          "field": "s_flag",
+          "value": 0
+        },
+        {
+          "field": "pn_flag",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 2123 or udp port 2152) and (udp[8:1] & 0x4) == 0x0 and (udp[8:1] & 0x2) == 0x0 and (udp[8:1] & 0x1) == 0x0"
+    },
+    {
+      "name": "hsrp-group-1",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "group",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 1985 and udp[14:1] == 1"
+    },
+    {
+      "name": "hsrp-group-2",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "group",
+          "value": 2
+        }
+      ],
+      "expect": "udp port 1985 and udp[14:1] == 2"
+    },
+    {
+      "name": "hsrp-hello",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 1985 and udp[9:1] == 0x0"
+    },
+    {
+      "name": "hsrp-coup",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 1985 and udp[9:1] == 0x1"
+    },
+    {
+      "name": "hsrp-resign",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "opcode",
+          "value": 2
+        }
+      ],
+      "expect": "udp port 1985 and udp[9:1] == 0x2"
+    },
+    {
+      "name": "hsrp-active",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "state",
+          "value": 16
+        }
+      ],
+      "expect": "udp port 1985 and udp[10:1] == 0x10"
+    },
+    {
+      "name": "hsrp-standby",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "state",
+          "value": 8
+        }
+      ],
+      "expect": "udp port 1985 and udp[10:1] == 0x8"
+    },
+    {
+      "name": "hsrp-speak",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "state",
+          "value": 4
+        }
+      ],
+      "expect": "udp port 1985 and udp[10:1] == 0x4"
+    },
+    {
+      "name": "hsrp-priority-100",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "priority",
+          "value": 100
+        }
+      ],
+      "expect": "udp port 1985 and udp[13:1] == 100"
+    },
+    {
+      "name": "hsrp-hellotime-3",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "hellotime",
+          "value": 3
+        }
+      ],
+      "expect": "udp port 1985 and udp[11:1] == 3"
+    },
+    {
+      "name": "hsrp-holdtime-10",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "holdtime",
+          "value": 10
+        }
+      ],
+      "expect": "udp port 1985 and udp[12:1] == 10"
+    },
+    {
+      "name": "hsrp-version-1",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "version",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 1985 and udp[8:1] == 0"
+    },
+    {
+      "name": "hsrp-reserved-0",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 1985 and udp[15:1] == 0"
+    },
+    {
+      "name": "hsrp-default-password",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "auth_data_1",
+          "value": 1667459683
+        },
+        {
+          "field": "auth_data_2",
+          "value": 1862270976
+        }
+      ],
+      "expect": "udp port 1985 and udp[16:4] == 1667459683 and udp[20:4] == 1862270976"
+    },
+    {
+      "name": "hsrp-virtual-ip",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "virtual_ip",
+          "value": "192.0.2.254"
+        }
+      ],
+      "expect": "udp port 1985 and udp[24:4] == 0xc00002fe"
+    },
+    {
+      "name": "hsrp-group-1-active",
+      "entry": "hsrp",
+      "select": [
+        {
+          "field": "group",
+          "value": 1
+        },
+        {
+          "field": "state",
+          "value": 16
+        }
+      ],
+      "expect": "udp port 1985 and udp[10:1] == 0x10 and udp[14:1] == 1"
+    },
+    {
+      "name": "icmp-type-echo-request",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 8
+        }
+      ],
+      "expect": "icmp[0:1] == 0x8"
+    },
+    {
+      "name": "icmp-type-echo-reply",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 0
+        }
+      ],
+      "expect": "icmp[0:1] == 0x0"
+    },
+    {
+      "name": "icmp-code-0",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "code",
+          "value": 0
+        }
+      ],
+      "expect": "icmp[1:1] == 0"
+    },
+    {
+      "name": "icmp-checksum-0x1234",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "icmp[2:2] == 4660"
+    },
+    {
+      "name": "icmp-identifier-1",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "identifier",
+          "value": 1
+        }
+      ],
+      "expect": "icmp[4:2] == 1"
+    },
+    {
+      "name": "icmp-sequence-1",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "sequence",
+          "value": 1
+        }
+      ],
+      "expect": "icmp[6:2] == 1"
+    },
+    {
+      "name": "icmp-type-and-code",
+      "entry": "icmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 8
+        },
+        {
+          "field": "code",
+          "value": 0
+        }
+      ],
+      "expect": "icmp[0:1] == 0x8 and icmp[1:1] == 0"
+    },
+    {
+      "name": "icmp6-echo-request",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 128
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x80"
+    },
+    {
+      "name": "icmp6-echo-reply",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 129
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x81"
+    },
+    {
+      "name": "icmp6-router-solicitation",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 133
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x85"
+    },
+    {
+      "name": "icmp6-router-advertisement",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 134
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x86"
+    },
+    {
+      "name": "icmp6-neighbor-solicitation",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 135
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x87"
+    },
+    {
+      "name": "icmp6-neighbor-advertisement",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 136
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x88"
+    },
+    {
+      "name": "icmp6-dest-unreachable",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        },
+        {
+          "field": "code",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x1 and ip6[41:1] == 0"
+    },
+    {
+      "name": "icmp6-echo-id",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 128
+        },
+        {
+          "field": "identifier",
+          "value": 4660
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x80 and ip6[44:2] == 4660"
+    },
+    {
+      "name": "icmp6-echo-seq",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 128
+        },
+        {
+          "field": "sequence",
+          "value": 1
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x80 and ip6[46:2] == 1"
+    },
+    {
+      "name": "icmp6-echo-checksum",
+      "entry": "icmp6",
+      "select": [
+        {
+          "field": "type",
+          "value": 128
+        },
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip6 proto 58 and ip6[40:1] == 0x80 and ip6[42:2] == 4660"
+    },
+    {
+      "name": "igmp-membership-query",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 17
+        }
+      ],
+      "expect": "ip proto 2 and ip[24:1] == 0x11"
+    },
+    {
+      "name": "igmp-v1-membership-report",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 18
+        }
+      ],
+      "expect": "ip proto 2 and ip[24:1] == 0x12"
+    },
+    {
+      "name": "igmp-v2-membership-report",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 22
+        }
+      ],
+      "expect": "ip proto 2 and ip[24:1] == 0x16"
+    },
+    {
+      "name": "igmp-v2-leave-group",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 23
+        }
+      ],
+      "expect": "ip proto 2 and ip[24:1] == 0x17"
+    },
+    {
+      "name": "igmp-v3-membership-report",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "type",
+          "value": 34
+        }
+      ],
+      "expect": "ip proto 2 and ip[24:1] == 0x22"
+    },
+    {
+      "name": "igmp-max-resp-time-10",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "max_resp_time",
+          "value": 10
+        }
+      ],
+      "expect": "ip proto 2 and ip[25:1] == 10"
+    },
+    {
+      "name": "igmp-general-query",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "group_address",
+          "value": "0.0.0.0"
+        }
+      ],
+      "expect": "ip proto 2 and ip[28:4] == 0x0"
+    },
+    {
+      "name": "igmp-group-224-0-2-10",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "group_address",
+          "value": "224.0.2.10"
+        }
+      ],
+      "expect": "ip proto 2 and ip[28:4] == 0xe000020a"
+    },
+    {
+      "name": "igmp-checksum",
+      "entry": "igmp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 2 and ip[26:2] == 4660"
+    },
+    {
+      "name": "ikev2-sa-init",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "exchange_type",
+          "value": 34
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[26:1] == 0x22"
+    },
+    {
+      "name": "ikev2-ike-auth",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "exchange_type",
+          "value": 35
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[26:1] == 0x23"
+    },
+    {
+      "name": "ikev2-create-child-sa",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "exchange_type",
+          "value": 36
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[26:1] == 0x24"
+    },
+    {
+      "name": "ikev2-informational",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "exchange_type",
+          "value": 37
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[26:1] == 0x25"
+    },
+    {
+      "name": "ikev2-next-payload-ke",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "next_payload",
+          "value": 34
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[24:1] == 0x22"
+    },
+    {
+      "name": "ikev2-next-payload-sk",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "next_payload",
+          "value": 46
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[24:1] == 0x2e"
+    },
+    {
+      "name": "ikev2-next-payload-none",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "next_payload",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[24:1] == 0x0"
+    },
+    {
+      "name": "ikev2-version-2-0",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "version",
+          "value": 32
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[25:1] == 0x20"
+    },
+    {
+      "name": "ikev2-version-1-0",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "version",
+          "value": 16
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[25:1] == 0x10"
+    },
+    {
+      "name": "ikev2-flags-initiator",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Initiator"
+          ]
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and (udp[27:1] & 0x8) == 0x8"
+    },
+    {
+      "name": "ikev2-flags-response",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Response"
+          ]
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and (udp[27:1] & 0x20) == 0x20"
+    },
+    {
+      "name": "ikev2-message-id-0",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "message_id",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[28:4] == 0"
+    },
+    {
+      "name": "ikev2-length-28",
+      "entry": "ikev2",
+      "select": [
+        {
+          "field": "length",
+          "value": 28
+        }
+      ],
+      "expect": "(udp port 500 or udp port 4500 and udp[8:4] = 0) and udp[32:4] == 28"
+    },
+    {
+      "name": "ipv4-version-4",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "version",
+          "value": 4
+        }
+      ],
+      "expect": "(ip[0:1] & 0xf0) == 0x40"
+    },
+    {
+      "name": "ipv4-ihl-5",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "ihl",
+          "value": 5
+        }
+      ],
+      "expect": "(ip[0:1] & 0xf) == 0x5"
+    },
+    {
+      "name": "ipv4-tos-16",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "tos",
+          "value": 16
+        }
+      ],
+      "expect": "ip[1:1] == 16"
+    },
+    {
+      "name": "ipv4-total-length-1500",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "total_length",
+          "value": 1500
+        }
+      ],
+      "expect": "ip[2:2] == 1500"
+    },
+    {
+      "name": "ipv4-id-4660",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "id",
+          "value": 4660
+        }
+      ],
+      "expect": "ip[4:2] == 4660"
+    },
+    {
+      "name": "ipv4-flags-df",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "flags",
+          "value": 2
+        }
+      ],
+      "expect": "(ip[6:1] & 0xe0) == 0x40"
+    },
+    {
+      "name": "ipv4-frag-offset-1",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "frag_offset",
+          "value": 1
+        }
+      ],
+      "expect": "(ip[6:2] & 0x1fff) == 0x1"
+    },
+    {
+      "name": "ipv4-ttl-64",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "ttl",
+          "value": 64
+        }
+      ],
+      "expect": "ip[8:1] == 64"
+    },
+    {
+      "name": "ipv4-protocol-tcp",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 6
+        }
+      ],
+      "expect": "ip[9:1] == 0x6"
+    },
+    {
+      "name": "ipv4-checksum-0x1234",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip[10:2] == 4660"
+    },
+    {
+      "name": "ipv4-ttl-and-protocol",
+      "entry": "ipv4",
+      "select": [
+        {
+          "field": "protocol",
+          "value": 6
+        },
+        {
+          "field": "ttl",
+          "value": 64
+        }
+      ],
+      "expect": "ip[8:1] == 64 and ip[9:1] == 0x6"
+    },
+    {
+      "name": "ipv4-ttl-64-vlan-100",
+      "entry": "ipv4",
+      "vlan": 100,
+      "select": [
+        {
+          "field": "ttl",
+          "value": 64
+        }
+      ],
+      "expect": "vlan 100 and ip[8:1] == 64"
+    },
+    {
+      "name": "ipv6-version-6",
+      "entry": "ipv6",
+      "select": [
+        {
+          "field": "version",
+          "value": 6
+        }
+      ],
+      "expect": "(ip6[0:1] & 0xf0) == 0x60"
+    },
+    {
+      "name": "ipv6-traffic-class-42",
+      "entry": "ipv6",
+      "select": [
+        {
+          "field": "traffic_class",
+          "value": 42
+        }
+      ],
+      "expect": "(ip6[0:2] & 0xff0) == 0x2a0"
+    },
+    {
+      "name": "ipv6-flow-label-74565",
+      "entry": "ipv6",
+      "select": [
+        {
+          "field": "flow_label",
+          "value": 74565
+        }
+      ],
+      "expect": "(ip6[0:4] & 0xfffff) == 0x12345"
+    },
+    {
+      "name": "ipv6-payload-length-1280",
+      "entry": "ipv6",
+      "select": [
+        {
+          "field": "payload_length",
+          "value": 1280
+        }
+      ],
+      "expect": "ip6[4:2] == 1280"
+    },
+    {
+      "name": "ipv6-next-header-tcp",
+      "entry": "ipv6",
+      "select": [
+        {
+          "field": "next_header",
+          "value": 6
+        }
+      ],
+      "expect": "ip6[6:1] == 0x6"
+    },
+    {
+      "name": "ipv6-hop-limit-64",
+      "entry": "ipv6",
+      "select": [
+        {
+          "field": "hop_limit",
+          "value": 64
+        }
+      ],
+      "expect": "ip6[7:1] == 64"
+    },
+    {
+      "name": "isis-nlpid-isis",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "nlpid",
+          "value": 131
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[17:1] == 0x83"
+    },
+    {
+      "name": "isis-header-length-27",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "header_length",
+          "value": 27
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[18:1] == 27"
+    },
+    {
+      "name": "isis-version-1",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[19:1] == 1"
+    },
+    {
+      "name": "isis-id-length-6",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "id_length",
+          "value": 6
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[20:1] == 6"
+    },
+    {
+      "name": "isis-l1-lan-hello",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 15
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0xf"
+    },
+    {
+      "name": "isis-l2-lan-hello",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 16
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x10"
+    },
+    {
+      "name": "isis-p2p-hello",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 17
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x11"
+    },
+    {
+      "name": "isis-l1-lsp",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 18
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x12"
+    },
+    {
+      "name": "isis-l2-lsp",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 20
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x14"
+    },
+    {
+      "name": "isis-l1-csnp",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 24
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x18"
+    },
+    {
+      "name": "isis-l2-csnp",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 25
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x19"
+    },
+    {
+      "name": "isis-l1-psnp",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 26
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x1a"
+    },
+    {
+      "name": "isis-l2-psnp",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_type",
+          "value": 27
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0x1f) == 0x1b"
+    },
+    {
+      "name": "isis-type-reserved-0",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "type_reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and (ether[21:1] & 0xe0) == 0x0"
+    },
+    {
+      "name": "isis-pdu-version-1",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "pdu_version",
+          "value": 1
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[22:1] == 1"
+    },
+    {
+      "name": "isis-reserved-0",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[23:1] == 0"
+    },
+    {
+      "name": "isis-max-area-addresses-3",
+      "entry": "isis",
+      "select": [
+        {
+          "field": "max_area_addresses",
+          "value": 3
+        }
+      ],
+      "expect": "ether[14:2] = 0xfefe and ether[24:1] == 3"
+    },
+    {
+      "name": "lacp-subtype-lacp",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "subtype",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34825 and ether[14:1] == 0x1"
+    },
+    {
+      "name": "lacp-version-1",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34825 and ether[15:1] == 1"
+    },
+    {
+      "name": "lacp-actor-system",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_system",
+          "value": "02:00:00:00:00:03"
+        }
+      ],
+      "expect": "ether proto 34825 and (ether[20:4] == 0x2000000 and ether[24:2] == 0x3)"
+    },
+    {
+      "name": "lacp-actor-key-1",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_key",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34825 and ether[26:2] == 1"
+    },
+    {
+      "name": "lacp-actor-port-1",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_port_number",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34825 and ether[30:2] == 1"
+    },
+    {
+      "name": "lacp-actor-port-priority-32768",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_port_priority",
+          "value": 32768
+        }
+      ],
+      "expect": "ether proto 34825 and ether[28:2] == 32768"
+    },
+    {
+      "name": "lacp-actor-system-priority-32768",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_system_priority",
+          "value": 32768
+        }
+      ],
+      "expect": "ether proto 34825 and ether[18:2] == 32768"
+    },
+    {
+      "name": "lacp-actor-tlv-type",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_tlv_type",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34825 and ether[16:1] == 0x1"
+    },
+    {
+      "name": "lacp-actor-tlv-length-20",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_tlv_length",
+          "value": 20
+        }
+      ],
+      "expect": "ether proto 34825 and ether[17:1] == 20"
+    },
+    {
+      "name": "lacp-actor-sync-collect-distribute",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_state",
+          "flags": [
+            "Synchronization",
+            "Collecting",
+            "Distributing"
+          ]
+        }
+      ],
+      "expect": "ether proto 34825 and (ether[32:1] & 0x38) == 0x38"
+    },
+    {
+      "name": "lacp-partner-system",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_system",
+          "value": "02:00:00:00:00:04"
+        }
+      ],
+      "expect": "ether proto 34825 and (ether[40:4] == 0x2000000 and ether[44:2] == 0x4)"
+    },
+    {
+      "name": "lacp-partner-key-1",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_key",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34825 and ether[46:2] == 1"
+    },
+    {
+      "name": "lacp-partner-port-2",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_port_number",
+          "value": 2
+        }
+      ],
+      "expect": "ether proto 34825 and ether[50:2] == 2"
+    },
+    {
+      "name": "lacp-partner-port-priority-32768",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_port_priority",
+          "value": 32768
+        }
+      ],
+      "expect": "ether proto 34825 and ether[48:2] == 32768"
+    },
+    {
+      "name": "lacp-partner-system-priority-32768",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_system_priority",
+          "value": 32768
+        }
+      ],
+      "expect": "ether proto 34825 and ether[38:2] == 32768"
+    },
+    {
+      "name": "lacp-partner-tlv-type",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_tlv_type",
+          "value": 2
+        }
+      ],
+      "expect": "ether proto 34825 and ether[36:1] == 0x2"
+    },
+    {
+      "name": "lacp-partner-tlv-length-20",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_tlv_length",
+          "value": 20
+        }
+      ],
+      "expect": "ether proto 34825 and ether[37:1] == 20"
+    },
+    {
+      "name": "lacp-partner-sync",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "partner_state",
+          "flags": [
+            "Synchronization"
+          ]
+        }
+      ],
+      "expect": "ether proto 34825 and (ether[52:1] & 0x8) == 0x8"
+    },
+    {
+      "name": "lacp-collector-tlv-type",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "collector_tlv_type",
+          "value": 3
+        }
+      ],
+      "expect": "ether proto 34825 and ether[56:1] == 0x3"
+    },
+    {
+      "name": "lacp-collector-tlv-length-16",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "collector_tlv_length",
+          "value": 16
+        }
+      ],
+      "expect": "ether proto 34825 and ether[57:1] == 16"
+    },
+    {
+      "name": "lacp-collector-max-delay-0",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "collector_max_delay",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34825 and ether[58:2] == 0"
+    },
+    {
+      "name": "lacp-terminator-tlv-type",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "terminator_tlv_type",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34825 and ether[72:1] == 0x0"
+    },
+    {
+      "name": "lacp-terminator-tlv-length-0",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "terminator_tlv_length",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34825 and ether[73:1] == 0"
+    },
+    {
+      "name": "lacp-system-and-partner",
+      "entry": "lacp",
+      "select": [
+        {
+          "field": "actor_system",
+          "value": "02:00:00:00:00:03"
+        },
+        {
+          "field": "partner_system",
+          "value": "02:00:00:00:00:04"
+        }
+      ],
+      "expect": "ether proto 34825 and (ether[20:4] == 0x2000000 and ether[24:2] == 0x3) and (ether[40:4] == 0x2000000 and ether[44:2] == 0x4)"
+    },
+    {
+      "name": "ldp-version-1",
+      "entry": "ldp",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "tcp port 646 and tcp[20:2] == 1"
+    },
+    {
+      "name": "ldp-pdu-length-14",
+      "entry": "ldp",
+      "select": [
+        {
+          "field": "pdu_length",
+          "value": 14
+        }
+      ],
+      "expect": "tcp port 646 and tcp[22:2] == 14"
+    },
+    {
+      "name": "ldp-lsr-id",
+      "entry": "ldp",
+      "select": [
+        {
+          "field": "lsr_id",
+          "value": "192.0.2.1"
+        }
+      ],
+      "expect": "tcp port 646 and tcp[24:4] == 0xc0000201"
+    },
+    {
+      "name": "ldp-label-space-0",
+      "entry": "ldp",
+      "select": [
+        {
+          "field": "label_space_id",
+          "value": 0
+        }
+      ],
+      "expect": "tcp port 646 and tcp[28:2] == 0"
+    },
+    {
+      "name": "ldp-platform-label-space",
+      "entry": "ldp",
+      "select": [
+        {
+          "field": "lsr_id",
+          "value": "192.0.2.1"
+        },
+        {
+          "field": "label_space_id",
+          "value": 0
+        }
+      ],
+      "expect": "tcp port 646 and tcp[24:4] == 0xc0000201 and tcp[28:2] == 0"
+    },
+    {
+      "name": "lldp-chassis-subtype-mac",
+      "entry": "lldp",
+      "select": [
+        {
+          "field": "chassis_subtype",
+          "value": 4
+        }
+      ],
+      "expect": "ether proto 35020 and ether[16:1] == 0x4"
+    },
+    {
+      "name": "lldp-chassis-length-7",
+      "entry": "lldp",
+      "select": [
+        {
+          "field": "chassis_length",
+          "value": 7
+        }
+      ],
+      "expect": "ether proto 35020 and (ether[14:2] & 0x1ff) == 0x7"
+    },
+    {
+      "name": "lldp-chassis-mac-id",
+      "entry": "lldp",
+      "select": [
+        {
+          "field": "chassis_subtype",
+          "value": 4
+        },
+        {
+          "field": "chassis_length",
+          "value": 7
+        }
+      ],
+      "expect": "ether proto 35020 and (ether[14:2] & 0x1ff) == 0x7 and ether[16:1] == 0x4"
+    },
+    {
+      "name": "mld-general-query",
+      "entry": "mld",
+      "select": [
+        {
+          "field": "group_address",
+          "value": "::"
+        }
+      ],
+      "expect": "ip6 proto 58 and (icmp6[8:4] == 0x0 and icmp6[12:4] == 0x0 and icmp6[16:4] == 0x0 and icmp6[20:4] == 0x0)"
+    },
+    {
+      "name": "mld-query-mdns-group",
+      "entry": "mld",
+      "select": [
+        {
+          "field": "group_address",
+          "value": "ff02::fb"
+        }
+      ],
+      "expect": "ip6 proto 58 and (icmp6[8:4] == 0xff020000 and icmp6[12:4] == 0x0 and icmp6[16:4] == 0x0 and icmp6[20:4] == 0xfb)"
+    },
+    {
+      "name": "mld-report-vrrp-group",
+      "entry": "mld",
+      "select": [
+        {
+          "field": "group_address",
+          "value": "ff02::12"
+        }
+      ],
+      "expect": "ip6 proto 58 and (icmp6[8:4] == 0xff020000 and icmp6[12:4] == 0x0 and icmp6[16:4] == 0x0 and icmp6[20:4] == 0x12)"
+    },
+    {
+      "name": "mpls-label-16",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "label",
+          "value": 16
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[14:4] & 0xfffff000) == 0x10000"
+    },
+    {
+      "name": "mpls-label-240001",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "label",
+          "value": 240001
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[14:4] & 0xfffff000) == 0x3a981000"
+    },
+    {
+      "name": "mpls-explicit-null",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "label",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[14:4] & 0xfffff000) == 0x0"
+    },
+    {
+      "name": "mpls-tc-0",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "traffic_class",
+          "value": 0
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[16:1] & 0xe) == 0x0"
+    },
+    {
+      "name": "mpls-tc-3",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "traffic_class",
+          "value": 3
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[16:1] & 0xe) == 0x6"
+    },
+    {
+      "name": "mpls-bottom-of-stack",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "bottom_of_stack",
+          "value": 1
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[16:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "mpls-ttl-64",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "ttl",
+          "value": 64
+        }
+      ],
+      "expect": "ether proto 34887 and ether[17:1] == 64"
+    },
+    {
+      "name": "mpls-label-16-ttl-64",
+      "entry": "mpls",
+      "select": [
+        {
+          "field": "label",
+          "value": 16
+        },
+        {
+          "field": "ttl",
+          "value": 64
+        }
+      ],
+      "expect": "ether proto 34887 and (ether[14:4] & 0xfffff000) == 0x10000 and ether[17:1] == 64"
+    },
+    {
+      "name": "nhrp-address-family-ip",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "address_family",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 54 and ip[20:2] == 0x1"
+    },
+    {
+      "name": "nhrp-protocol-type-ethertype-ipv4",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "protocol_type",
+          "value": 2048
+        }
+      ],
+      "expect": "ip proto 54 and ip[22:2] == 0x800"
+    },
+    {
+      "name": "nhrp-hop-count-64",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "hop_count",
+          "value": 64
+        }
+      ],
+      "expect": "ip proto 54 and ip[29:1] == 64"
+    },
+    {
+      "name": "nhrp-packet-size-28",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "packet_size",
+          "value": 28
+        }
+      ],
+      "expect": "ip proto 54 and ip[30:2] == 28"
+    },
+    {
+      "name": "nhrp-checksum-0x1234",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 54 and ip[32:2] == 4660"
+    },
+    {
+      "name": "nhrp-extension-offset-0",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "extension_offset",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 54 and ip[34:2] == 0"
+    },
+    {
+      "name": "nhrp-version-nhrp",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 54 and ip[36:1] == 0x1"
+    },
+    {
+      "name": "nhrp-op-resolution-request",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x1"
+    },
+    {
+      "name": "nhrp-op-resolution-reply",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x2"
+    },
+    {
+      "name": "nhrp-op-registration-request",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 3
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x3"
+    },
+    {
+      "name": "nhrp-op-registration-reply",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 4
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x4"
+    },
+    {
+      "name": "nhrp-op-purge-request",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 5
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x5"
+    },
+    {
+      "name": "nhrp-op-purge-reply",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 6
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x6"
+    },
+    {
+      "name": "nhrp-op-error-indication",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 7
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x7"
+    },
+    {
+      "name": "nhrp-op-traffic-indication",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "op_type",
+          "value": 8
+        }
+      ],
+      "expect": "ip proto 54 and ip[37:1] == 0x8"
+    },
+    {
+      "name": "nhrp-shtl-4",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "shtl",
+          "value": 4
+        }
+      ],
+      "expect": "ip proto 54 and ip[38:1] == 4"
+    },
+    {
+      "name": "nhrp-sstl-0",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "sstl",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 54 and ip[39:1] == 0"
+    },
+    {
+      "name": "nhrp-src-proto-len-4",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "src_proto_len",
+          "value": 4
+        }
+      ],
+      "expect": "ip proto 54 and ip[40:1] == 4"
+    },
+    {
+      "name": "nhrp-dst-proto-len-4",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "dst_proto_len",
+          "value": 4
+        }
+      ],
+      "expect": "ip proto 54 and ip[41:1] == 4"
+    },
+    {
+      "name": "nhrp-flags-router",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Q"
+          ]
+        }
+      ],
+      "expect": "ip proto 54 and (ip[42:2] & 0x8000) == 0x8000"
+    },
+    {
+      "name": "nhrp-flags-authoritative",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "A"
+          ]
+        }
+      ],
+      "expect": "ip proto 54 and (ip[42:2] & 0x4000) == 0x4000"
+    },
+    {
+      "name": "nhrp-flags-nat",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "NAT"
+          ]
+        }
+      ],
+      "expect": "ip proto 54 and (ip[42:2] & 0x2) == 0x2"
+    },
+    {
+      "name": "nhrp-request-id-1",
+      "entry": "nhrp",
+      "select": [
+        {
+          "field": "request_id",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 54 and ip[44:4] == 1"
+    },
+    {
+      "name": "ntp-leap-no-warning",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "leap_indicator",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0xc0) == 0x0"
+    },
+    {
+      "name": "ntp-leap-unsynchronized",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "leap_indicator",
+          "value": 3
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0xc0) == 0xc0"
+    },
+    {
+      "name": "ntp-version-4",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "version",
+          "value": 4
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0x38) == 0x20"
+    },
+    {
+      "name": "ntp-mode-client",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "mode",
+          "value": 3
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0x7) == 0x3"
+    },
+    {
+      "name": "ntp-mode-server",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "mode",
+          "value": 4
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0x7) == 0x4"
+    },
+    {
+      "name": "ntp-mode-broadcast",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "mode",
+          "value": 5
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0x7) == 0x5"
+    },
+    {
+      "name": "ntp-stratum-1",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "stratum",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 123 and udp[9:1] == 1"
+    },
+    {
+      "name": "ntp-stratum-16-unsynchronized",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "stratum",
+          "value": 16
+        }
+      ],
+      "expect": "udp port 123 and udp[9:1] == 16"
+    },
+    {
+      "name": "ntp-poll-10",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "poll",
+          "value": 10
+        }
+      ],
+      "expect": "udp port 123 and udp[10:1] == 10"
+    },
+    {
+      "name": "ntp-precision-0xfa",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "precision",
+          "value": 250
+        }
+      ],
+      "expect": "udp port 123 and udp[11:1] == 250"
+    },
+    {
+      "name": "ntp-root-delay-0x1234",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "root_delay",
+          "value": 4660
+        }
+      ],
+      "expect": "udp port 123 and udp[12:4] == 4660"
+    },
+    {
+      "name": "ntp-root-dispersion-0x2345",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "root_dispersion",
+          "value": 9029
+        }
+      ],
+      "expect": "udp port 123 and udp[16:4] == 9029"
+    },
+    {
+      "name": "ntp-refid-gps",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "ref_id",
+          "value": 1196446496
+        }
+      ],
+      "expect": "udp port 123 and udp[20:4] == 1196446496"
+    },
+    {
+      "name": "ntp-client-v4-request",
+      "entry": "ntp",
+      "select": [
+        {
+          "field": "mode",
+          "value": 3
+        },
+        {
+          "field": "version",
+          "value": 4
+        },
+        {
+          "field": "leap_indicator",
+          "value": 3
+        }
+      ],
+      "expect": "udp port 123 and (udp[8:1] & 0xc0) == 0xc0 and (udp[8:1] & 0x38) == 0x20 and (udp[8:1] & 0x7) == 0x3"
+    },
+    {
+      "name": "ospf-version-2",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 89 and ip[20:1] == 2"
+    },
+    {
+      "name": "ospf-type-hello",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 89 and ip[21:1] == 0x1"
+    },
+    {
+      "name": "ospf-packet-length-64",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "packet_length",
+          "value": 64
+        }
+      ],
+      "expect": "ip proto 89 and ip[22:2] == 64"
+    },
+    {
+      "name": "ospf-router-id-16843009",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "router_id",
+          "value": 16843009
+        }
+      ],
+      "expect": "ip proto 89 and ip[24:4] == 16843009"
+    },
+    {
+      "name": "ospf-area-id-0",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "area_id",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 89 and ip[28:4] == 0"
+    },
+    {
+      "name": "ospf-checksum-0x1234",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 89 and ip[32:2] == 4660"
+    },
+    {
+      "name": "ospf-auth-type-null",
+      "entry": "ospf",
+      "select": [
+        {
+          "field": "auth_type",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 89 and ip[34:2] == 0x0"
+    },
+    {
+      "name": "ospfv3-hello",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[41:1] == 0x1"
+    },
+    {
+      "name": "ospfv3-database-description",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "type",
+          "value": 2
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[41:1] == 0x2"
+    },
+    {
+      "name": "ospfv3-link-state-request",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "type",
+          "value": 3
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[41:1] == 0x3"
+    },
+    {
+      "name": "ospfv3-link-state-update",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "type",
+          "value": 4
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[41:1] == 0x4"
+    },
+    {
+      "name": "ospfv3-link-state-ack",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "type",
+          "value": 5
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[41:1] == 0x5"
+    },
+    {
+      "name": "ospfv3-router-id",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "router_id",
+          "value": "1.1.1.1"
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[44:4] == 0x1010101"
+    },
+    {
+      "name": "ospfv3-area-0",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "area_id",
+          "value": "0.0.0.0"
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[48:4] == 0x0"
+    },
+    {
+      "name": "ospfv3-instance-0",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "instance_id",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[54:1] == 0"
+    },
+    {
+      "name": "ospfv3-instance-1",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "instance_id",
+          "value": 1
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[54:1] == 1"
+    },
+    {
+      "name": "ospfv3-length-16",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "packet_length",
+          "value": 16
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[42:2] == 16"
+    },
+    {
+      "name": "ospfv3-checksum",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[52:2] == 4660"
+    },
+    {
+      "name": "ospfv3-version-3",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "version",
+          "value": 3
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[40:1] == 3"
+    },
+    {
+      "name": "ospfv3-reserved",
+      "entry": "ospfv3",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 89 and ip6[55:1] == 0"
+    },
+    {
+      "name": "pim-version-2",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf0) == 0x20"
+    },
+    {
+      "name": "pim-hello",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x0"
+    },
+    {
+      "name": "pim-register",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x1"
+    },
+    {
+      "name": "pim-register-stop",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x2"
+    },
+    {
+      "name": "pim-join-prune",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 3
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x3"
+    },
+    {
+      "name": "pim-bootstrap",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 4
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x4"
+    },
+    {
+      "name": "pim-assert",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 5
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x5"
+    },
+    {
+      "name": "pim-candidate-rp-advertisement",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "type",
+          "value": 8
+        }
+      ],
+      "expect": "ip proto 103 and (ip[20:1] & 0xf) == 0x8"
+    },
+    {
+      "name": "pim-reserved-0",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 103 and ip[21:1] == 0"
+    },
+    {
+      "name": "pim-checksum",
+      "entry": "pim",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 103 and ip[22:2] == 4660"
+    },
+    {
+      "name": "pppoe-padi",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "code",
+          "value": 9
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[15:1] == 0x9"
+    },
+    {
+      "name": "pppoe-pado",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "code",
+          "value": 7
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[15:1] == 0x7"
+    },
+    {
+      "name": "pppoe-padr",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "code",
+          "value": 25
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[15:1] == 0x19"
+    },
+    {
+      "name": "pppoe-pads",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "code",
+          "value": 101
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[15:1] == 0x65"
+    },
+    {
+      "name": "pppoe-padt",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "code",
+          "value": 167
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[15:1] == 0xa7"
+    },
+    {
+      "name": "pppoe-session-data",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "code",
+          "value": 0
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[15:1] == 0x0"
+    },
+    {
+      "name": "pppoe-session-id-1234",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "session_id",
+          "value": 4660
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[16:2] == 4660"
+    },
+    {
+      "name": "pppoe-payload-length-4",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "payload_length",
+          "value": 4
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and ether[18:2] == 4"
+    },
+    {
+      "name": "pppoe-version-1",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and (ether[14:1] & 0xf0) == 0x10"
+    },
+    {
+      "name": "pppoe-type-1",
+      "entry": "pppoe",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "(ether proto 34915 or ether proto 34916) and (ether[14:1] & 0xf) == 0x1"
+    },
+    {
+      "name": "radius-code-access-request",
+      "entry": "radius",
+      "select": [
+        {
+          "field": "code",
+          "value": 1
+        }
+      ],
+      "expect": "(udp port 1812 or udp port 1813) and udp[8:1] == 0x1"
+    },
+    {
+      "name": "radius-code-accounting-request",
+      "entry": "radius",
+      "select": [
+        {
+          "field": "code",
+          "value": 4
+        }
+      ],
+      "expect": "(udp port 1812 or udp port 1813) and udp[8:1] == 0x4"
+    },
+    {
+      "name": "radius-code-access-challenge",
+      "entry": "radius",
+      "select": [
+        {
+          "field": "code",
+          "value": 11
+        }
+      ],
+      "expect": "(udp port 1812 or udp port 1813) and udp[8:1] == 0xb"
+    },
+    {
+      "name": "radius-identifier",
+      "entry": "radius",
+      "select": [
+        {
+          "field": "id",
+          "value": 7
+        }
+      ],
+      "expect": "(udp port 1812 or udp port 1813) and udp[9:1] == 7"
+    },
+    {
+      "name": "radius-length-bare-header",
+      "entry": "radius",
+      "select": [
+        {
+          "field": "length",
+          "value": 20
+        }
+      ],
+      "expect": "(udp port 1812 or udp port 1813) and udp[10:2] == 20"
+    },
+    {
+      "name": "rip-command-response",
+      "entry": "rip",
+      "select": [
+        {
+          "field": "cmd",
+          "value": 2
+        }
+      ],
+      "expect": "udp port 520 and udp[8:1] == 0x2"
+    },
+    {
+      "name": "rip-version-2",
+      "entry": "rip",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "udp port 520 and udp[9:1] == 0x2"
+    },
+    {
+      "name": "rip-must-be-zero",
+      "entry": "rip",
+      "select": [
+        {
+          "field": "must_zero",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 520 and udp[10:2] == 0"
+    },
+    {
+      "name": "ripng-command-response",
+      "entry": "ripng",
+      "select": [
+        {
+          "field": "cmd",
+          "value": 2
+        }
+      ],
+      "expect": "udp port 521 and udp[8:1] == 0x2"
+    },
+    {
+      "name": "ripng-command-request",
+      "entry": "ripng",
+      "select": [
+        {
+          "field": "cmd",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 521 and udp[8:1] == 0x1"
+    },
+    {
+      "name": "ripng-version-1",
+      "entry": "ripng",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "udp port 521 and udp[9:1] == 0x1"
+    },
+    {
+      "name": "ripng-must-be-zero",
+      "entry": "ripng",
+      "select": [
+        {
+          "field": "must_zero",
+          "value": 0
+        }
+      ],
+      "expect": "udp port 521 and udp[10:2] == 0"
+    },
+    {
+      "name": "rsvp-version-1",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "version",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 46 and (ip[20:1] & 0xf0) == 0x10"
+    },
+    {
+      "name": "rsvp-flags-0",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "flags",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 46 and (ip[20:1] & 0xf) == 0x0"
+    },
+    {
+      "name": "rsvp-msg-type-path",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 46 and ip[21:1] == 0x1"
+    },
+    {
+      "name": "rsvp-msg-type-resv",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 46 and ip[21:1] == 0x2"
+    },
+    {
+      "name": "rsvp-msg-type-hello",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 20
+        }
+      ],
+      "expect": "ip proto 46 and ip[21:1] == 0x14"
+    },
+    {
+      "name": "rsvp-checksum-0x1234",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 46 and ip[22:2] == 4660"
+    },
+    {
+      "name": "rsvp-send-ttl-64",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "send_ttl",
+          "value": 64
+        }
+      ],
+      "expect": "ip proto 46 and ip[24:1] == 64"
+    },
+    {
+      "name": "rsvp-reserved-0",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 46 and ip[25:1] == 0"
+    },
+    {
+      "name": "rsvp-length-36",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "length",
+          "value": 36
+        }
+      ],
+      "expect": "ip proto 46 and ip[26:2] == 36"
+    },
+    {
+      "name": "rsvp-path-and-send-ttl-64",
+      "entry": "rsvp",
+      "select": [
+        {
+          "field": "msg_type",
+          "value": 1
+        },
+        {
+          "field": "send_ttl",
+          "value": 64
+        }
+      ],
+      "expect": "ip proto 46 and ip[21:1] == 0x1 and ip[24:1] == 64"
+    },
+    {
+      "name": "sctp-src-port-5000",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "src_port",
+          "value": 5000
+        }
+      ],
+      "expect": "ip proto 132 and ip[20:2] == 5000"
+    },
+    {
+      "name": "sctp-dst-port-5001",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "dst_port",
+          "value": 5001
+        }
+      ],
+      "expect": "ip proto 132 and ip[22:2] == 5001"
+    },
+    {
+      "name": "sctp-dst-port-2905-m3ua",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "dst_port",
+          "value": 2905
+        }
+      ],
+      "expect": "ip proto 132 and ip[22:2] == 2905"
+    },
+    {
+      "name": "sctp-verification-tag",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "verification_tag",
+          "value": 305419896
+        }
+      ],
+      "expect": "ip proto 132 and ip[24:4] == 305419896"
+    },
+    {
+      "name": "sctp-verification-tag-0",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "verification_tag",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 132 and ip[24:4] == 0"
+    },
+    {
+      "name": "sctp-checksum",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 305419896
+        }
+      ],
+      "expect": "ip proto 132 and ip[28:4] == 305419896"
+    },
+    {
+      "name": "sctp-signaling-association",
+      "entry": "sctp",
+      "select": [
+        {
+          "field": "src_port",
+          "value": 5000
+        },
+        {
+          "field": "dst_port",
+          "value": 5001
+        }
+      ],
+      "expect": "ip proto 132 and ip[20:2] == 5000 and ip[22:2] == 5001"
+    },
+    {
+      "name": "srh-routing-type-4",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "routing_type",
+          "value": 4
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[42:1] == 0x4"
+    },
+    {
+      "name": "srh-segments-left-2",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "segments_left",
+          "value": 2
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[43:1] == 2"
+    },
+    {
+      "name": "srh-segments-left-0",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "segments_left",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[43:1] == 0"
+    },
+    {
+      "name": "srh-last-entry-0",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "last_entry",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[44:1] == 0"
+    },
+    {
+      "name": "srh-hdr-ext-len-0",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "hdr_ext_len",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[41:1] == 0"
+    },
+    {
+      "name": "srh-next-header-none",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "next_header",
+          "value": 59
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[40:1] == 0x3b"
+    },
+    {
+      "name": "srh-flags-0",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "flags",
+          "value": 0
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[45:1] == 0"
+    },
+    {
+      "name": "srh-tag-42",
+      "entry": "srh",
+      "select": [
+        {
+          "field": "tag",
+          "value": 42
+        }
+      ],
+      "expect": "ip6 proto 43 and ip6[42:1] = 4 and ip6[46:2] == 42"
+    },
+    {
+      "name": "stp-protocol-id-0",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "protocol_id",
+          "value": 0
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[17:2] == 0"
+    },
+    {
+      "name": "stp-version-rstp",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[19:1] == 0x2"
+    },
+    {
+      "name": "stp-bpdu-type-tcn",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "bpdu_type",
+          "value": 128
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[20:1] == 0x80"
+    },
+    {
+      "name": "stp-flags-topology-change",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "TC"
+          ]
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and (ether[21:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "stp-flags-tc-tca",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "TC",
+            "TCA"
+          ]
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and (ether[21:1] & 0x81) == 0x81"
+    },
+    {
+      "name": "stp-root-priority-32768",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "root_priority",
+          "value": 32768
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[22:2] == 32768"
+    },
+    {
+      "name": "stp-root-path-cost-19",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "root_path_cost",
+          "value": 19
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[30:4] == 19"
+    },
+    {
+      "name": "stp-bridge-priority-4096",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "bridge_priority",
+          "value": 4096
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[34:2] == 4096"
+    },
+    {
+      "name": "stp-port-id-0x8001",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "port_id",
+          "value": 32769
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[42:2] == 32769"
+    },
+    {
+      "name": "stp-message-age-1s",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "message_age",
+          "value": 256
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[44:2] == 256"
+    },
+    {
+      "name": "stp-max-age-20s",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "max_age",
+          "value": 5120
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[46:2] == 5120"
+    },
+    {
+      "name": "stp-hello-time-2s",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "hello_time",
+          "value": 512
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[48:2] == 512"
+    },
+    {
+      "name": "stp-forward-delay-15s",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "forward_delay",
+          "value": 3840
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[50:2] == 3840"
+    },
+    {
+      "name": "stp-root-bridge-bpdu",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "bpdu_type",
+          "value": 0
+        },
+        {
+          "field": "root_priority",
+          "value": 32768
+        },
+        {
+          "field": "root_path_cost",
+          "value": 0
+        },
+        {
+          "field": "message_age",
+          "value": 0
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and ether[20:1] == 0x0 and ether[22:2] == 32768 and ether[30:4] == 0 and ether[44:2] == 0"
+    },
+    {
+      "name": "stp-root-mac",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "root_mac",
+          "value": "02:00:00:00:00:02"
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and (ether[24:4] == 0x2000000 and ether[28:2] == 0x2)"
+    },
+    {
+      "name": "stp-bridge-mac",
+      "entry": "stp",
+      "select": [
+        {
+          "field": "bridge_mac",
+          "value": "02:00:00:00:00:01"
+        }
+      ],
+      "expect": "ether[14:2] = 0x4242 and (ether[36:4] == 0x2000000 and ether[40:2] == 0x1)"
+    },
+    {
+      "name": "tacacsplus-type-authentication",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "tcp port 49 and tcp[21:1] == 0x1"
+    },
+    {
+      "name": "tacacsplus-type-accounting",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "type",
+          "value": 3
+        }
+      ],
+      "expect": "tcp port 49 and tcp[21:1] == 0x3"
+    },
+    {
+      "name": "tacacsplus-version-10",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "version",
+          "value": 192
+        }
+      ],
+      "expect": "tcp port 49 and tcp[20:1] == 0xc0"
+    },
+    {
+      "name": "tacacsplus-seq-first-request",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "seq_no",
+          "value": 1
+        }
+      ],
+      "expect": "tcp port 49 and tcp[22:1] == 1"
+    },
+    {
+      "name": "tacacsplus-unencrypted",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "Unencrypted"
+          ]
+        }
+      ],
+      "expect": "tcp port 49 and (tcp[23:1] & 0x1) == 0x1"
+    },
+    {
+      "name": "tacacsplus-session-id",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "session_id",
+          "value": 305419896
+        }
+      ],
+      "expect": "tcp port 49 and tcp[24:4] == 305419896"
+    },
+    {
+      "name": "tacacsplus-length-error-reply",
+      "entry": "tacacsplus",
+      "select": [
+        {
+          "field": "length",
+          "value": 0
+        }
+      ],
+      "expect": "tcp port 49 and tcp[28:4] == 0"
+    },
+    {
+      "name": "tcp-flags-syn",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "SYN"
+          ]
+        }
+      ],
+      "expect": "(tcp[13:1] & 0x2) == 0x2"
+    },
+    {
+      "name": "tcp-flags-syn-ack",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "flags",
+          "flags": [
+            "SYN",
+            "ACK"
+          ]
+        }
+      ],
+      "expect": "(tcp[13:1] & 0x12) == 0x12"
+    },
+    {
+      "name": "tcp-flags-value-0x12",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "flags",
+          "value": 18
+        }
+      ],
+      "expect": "(tcp[13:1] & 0x12) == 0x12"
+    },
+    {
+      "name": "tcp-window-65535",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "window",
+          "value": 65535
+        }
+      ],
+      "expect": "tcp[14:2] == 65535"
+    },
+    {
+      "name": "tcp-seq-305419896",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "seq",
+          "value": 305419896
+        }
+      ],
+      "expect": "tcp[4:4] == 305419896"
+    },
+    {
+      "name": "tcp-ack-286331153",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "ack",
+          "value": 286331153
+        }
+      ],
+      "expect": "tcp[8:4] == 286331153"
+    },
+    {
+      "name": "tcp-data-offset-5",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "data_offset",
+          "value": 5
+        }
+      ],
+      "expect": "(tcp[12:1] & 0xf0) == 0x50"
+    },
+    {
+      "name": "tcp-reserved-0",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "(tcp[12:1] & 0xf) == 0x0"
+    },
+    {
+      "name": "tcp-checksum-0x1234",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "tcp[16:2] == 4660"
+    },
+    {
+      "name": "tcp-urgptr-1",
+      "entry": "tcp",
+      "select": [
+        {
+          "field": "urgptr",
+          "value": 1
+        }
+      ],
+      "expect": "tcp[18:2] == 1"
+    },
+    {
+      "name": "udp-length-8",
+      "entry": "udp",
+      "select": [
+        {
+          "field": "length",
+          "value": 8
+        }
+      ],
+      "expect": "udp[4:2] == 8"
+    },
+    {
+      "name": "udp-length-1500",
+      "entry": "udp",
+      "select": [
+        {
+          "field": "length",
+          "value": 1500
+        }
+      ],
+      "expect": "udp[4:2] == 1500"
+    },
+    {
+      "name": "udp-checksum-0x1234",
+      "entry": "udp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "udp[6:2] == 4660"
+    },
+    {
+      "name": "vlan-id-100",
+      "entry": "vlan",
+      "select": [
+        {
+          "field": "vlan_id",
+          "value": 100
+        }
+      ],
+      "expect": "vlan 100"
+    },
+    {
+      "name": "vlan-id-4094",
+      "entry": "vlan",
+      "select": [
+        {
+          "field": "vlan_id",
+          "value": 4094
+        }
+      ],
+      "expect": "vlan 4094"
+    },
+    {
+      "name": "vrrp-vrid-1",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "vrid",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 112 and ip[21:1] == 1"
+    },
+    {
+      "name": "vrrp-vrid-2",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "vrid",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 112 and ip[21:1] == 2"
+    },
+    {
+      "name": "vrrp-priority-100",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "priority",
+          "value": 100
+        }
+      ],
+      "expect": "ip proto 112 and ip[22:1] == 100"
+    },
+    {
+      "name": "vrrp-priority-owner",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "priority",
+          "value": 255
+        }
+      ],
+      "expect": "ip proto 112 and ip[22:1] == 255"
+    },
+    {
+      "name": "vrrp-version-2",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "version",
+          "value": 2
+        }
+      ],
+      "expect": "ip proto 112 and (ip[20:1] & 0xf0) == 0x20"
+    },
+    {
+      "name": "vrrp-advertisement",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "type",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 112 and (ip[20:1] & 0xf) == 0x1"
+    },
+    {
+      "name": "vrrp-vrid-1-priority-110",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "vrid",
+          "value": 1
+        },
+        {
+          "field": "priority",
+          "value": 110
+        }
+      ],
+      "expect": "ip proto 112 and ip[21:1] == 1 and ip[22:1] == 110"
+    },
+    {
+      "name": "vrrp-auth-type-0",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "auth_type",
+          "value": 0
+        }
+      ],
+      "expect": "ip proto 112 and ip[24:1] == 0"
+    },
+    {
+      "name": "vrrp-adver-int-1",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "adver_int",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 112 and ip[25:1] == 1"
+    },
+    {
+      "name": "vrrp-ip-count-1",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "ip_count",
+          "value": 1
+        }
+      ],
+      "expect": "ip proto 112 and ip[23:1] == 1"
+    },
+    {
+      "name": "vrrp-checksum",
+      "entry": "vrrp",
+      "select": [
+        {
+          "field": "checksum",
+          "value": 4660
+        }
+      ],
+      "expect": "ip proto 112 and ip[26:2] == 4660"
+    },
+    {
+      "name": "vxlan-flags-i",
+      "entry": "vxlan",
+      "select": [
+        {
+          "field": "flags",
+          "value": 8
+        }
+      ],
+      "expect": "(udp port 4789 or udp port 8472) and udp[8:1] == 8"
+    },
+    {
+      "name": "vxlan-vni-100",
+      "entry": "vxlan",
+      "select": [
+        {
+          "field": "vni",
+          "value": 100
+        }
+      ],
+      "expect": "(udp port 4789 or udp port 8472) and (udp[12:4] & 0xffffff00) == 0x6400"
+    },
+    {
+      "name": "vxlan-vni-max",
+      "entry": "vxlan",
+      "select": [
+        {
+          "field": "vni",
+          "value": 16777215
+        }
+      ],
+      "expect": "(udp port 4789 or udp port 8472) and (udp[12:4] & 0xffffff00) == 0xffffff00"
+    },
+    {
+      "name": "vxlan-flags-and-vni",
+      "entry": "vxlan",
+      "select": [
+        {
+          "field": "vni",
+          "value": 100
+        },
+        {
+          "field": "flags",
+          "value": 8
+        }
+      ],
+      "expect": "(udp port 4789 or udp port 8472) and udp[8:1] == 8 and (udp[12:4] & 0xffffff00) == 0x6400"
+    },
+    {
+      "name": "vxlan-vni-100-vlan-100",
+      "entry": "vxlan",
+      "vlan": 100,
+      "select": [
+        {
+          "field": "vni",
+          "value": 100
+        }
+      ],
+      "expect": "vlan 100 and (udp port 4789 or udp port 8472) and (udp[12:4] & 0xffffff00) == 0x6400"
+    },
+    {
+      "name": "vxlan-vni-100-vlan-100-200",
+      "entry": "vxlan",
+      "vlan": [
+        100,
+        200
+      ],
+      "select": [
+        {
+          "field": "vni",
+          "value": 100
+        }
+      ],
+      "expect": "vlan 100 and vlan 200 and (udp port 4789 or udp port 8472) and (udp[12:4] & 0xffffff00) == 0x6400"
+    },
+    {
+      "name": "vxlan-reserved-0",
+      "entry": "vxlan",
+      "select": [
+        {
+          "field": "reserved",
+          "value": 0
+        }
+      ],
+      "expect": "(udp port 4789 or udp port 8472) and udp[15:1] == 0"
+    }
+  ]
+}
