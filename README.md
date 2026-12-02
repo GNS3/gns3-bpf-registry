@@ -41,16 +41,16 @@ The prototype is a single `prototype/index.html` with no build step; it loads `r
 
 ## Protocols
 
-48 entries, 311 fields.
+49 entries, 312 fields.
 
 | Entry | Standard | Fields | Entry | Standard | Fields |
 |---|---|---|---|---|---|
-| ah | RFC 4302 | 5 | ipv6 | RFC 8200 | 6 |
-| arp | RFC 826 | 9 | isis | ISO/IEC 10589; RFC 1195 | 9 |
-| bfd | RFC 5880/5881 | 11 | lacp | IEEE 802.1AX | 23 |
-| bgp | RFC 4271/2918 | 2 | ldp | RFC 5036 | 4 |
-| cdp | Cisco CDP Spec 2.02 | 3 | lldp | IEEE 802.1AB | 2 |
-| dhcp | RFC 2131/2132 | 12 | mpls | RFC 3032/5462 | 4 |
+| ah | RFC 4302 | 5 | lacp | IEEE 802.1AX | 23 |
+| arp | RFC 826 | 9 | ldp | RFC 5036 | 4 |
+| bfd | RFC 5880/5881 | 11 | lldp | IEEE 802.1AB | 2 |
+| bgp | RFC 4271/2918 | 2 | mld | RFC 2710/3810 | 1 |
+| cdp | Cisco CDP Spec 2.02 | 3 | mpls | RFC 3032/5462 | 4 |
+| dhcp | RFC 2131/2132 | 12 | nhrp | RFC 2332 | 14 |
 | dhcpv6 | RFC 8415 | 2 | ntp | RFC 5905 | 9 |
 | dns | RFC 1035/4035/9619 | 15 | ospf | RFC 2328 | 7 |
 | eapol | IEEE 802.1X | 3 | ospfv3 | RFC 5340 | 8 |
@@ -68,7 +68,8 @@ The prototype is a single `prototype/index.html` with no build step; it loads `r
 | igmp | RFC 1112/2236/3376 | 4 | udp | RFC 768 | 2 |
 | ikev2 | RFC 7296/3948 | 6 | vlan | IEEE 802.1Q | 1 (primitive) |
 | ipv4 | RFC 791 | 10 | vrrp | RFC 3768 | 8 |
-| nhrp | RFC 2332 | 14 | vxlan | RFC 7348 | 3 |
+| ipv6 | RFC 8200 | 6 | vxlan | RFC 7348 | 3 |
+| isis | ISO/IEC 10589; RFC 1195 | 9 |  |  |  |
 
 Every fixed-offset field of the header diagram is modelled; addresses and ports are left to `host`/`port` primitives and fields without a fixed layout (conditional, variable-length, encrypted) are excluded with a reason in `notes`. New protocols are seeded from scapy metadata and probe-verified by `tools/seed_draft.py` — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
