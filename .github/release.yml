@@ -1,0 +1,10 @@
+changelog:
+  categories:
+    - title: "🧭 Registry"
+      labels: ["registry"]
+    - title: "🧱 Prototype"
+      labels: ["prototype"]
+    - title: "📄 Documentation"
+      labels: ["documentation"]
+    - title: "🔧 CI & Tools"
+      labels: ["ci"]

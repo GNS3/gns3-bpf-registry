@@ -1,0 +1,52 @@
+name: label
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: label-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Apply path-based labels
+        run: |
+          repo="${{ github.repository }}"
+          pr="${{ github.event.pull_request.number }}"
+          files=$(gh api --paginate "repos/$repo/pulls/$pr/files" --jq '.[].filename')
+
+          ensure() { gh label create "$1" --color "$2" --description "$3" 2>/dev/null || true; }
+          labels=""
+          if echo "$files" | grep -qE '^(registry|recipes|fixtures|vectors|schema)/'; then
+            ensure registry 1d76db "Registry content"
+            labels="$labels,registry"
+          fi
+          if echo "$files" | grep -qE '^prototype/'; then
+            ensure prototype 0e8a16 "Web UI prototype"
+            labels="$labels,prototype"
+          fi
+          if echo "$files" | grep -qE '^(docs/|[^/]+\.md$)'; then
+            ensure documentation 0075ca "Documentation"
+            labels="$labels,documentation"
+          fi
+          if echo "$files" | grep -qE '^(tools/|\.github/)'; then
+            ensure ci d4c5f9 "CI and tooling"
+            labels="$labels,ci"
+          fi
+
+          labels="${labels#,}"
+          if [ -n "$labels" ]; then
+            gh pr edit "$pr" --repo "$repo" --add-labels "$labels"
+          else
+            echo "No path rules matched - leaving the PR unlabeled (release notes: Other Changes)"
+          fi
