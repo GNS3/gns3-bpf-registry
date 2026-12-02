@@ -940,6 +940,7 @@ function renderExpr(){
    button copies the whole expression, the mouse selects inside it. */
 let copyTimer=null;
 function copyExpr(){
+  renderAll();   // a switch-press may have skipped a blur close; this render applies it
   const ex = compile();
   if(!ex) return;
   const flash = () => {
