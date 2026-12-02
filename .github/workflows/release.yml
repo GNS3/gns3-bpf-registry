@@ -1,0 +1,60 @@
+name: release
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"        # Mondays 03:00 UTC; gated below to every other ISO week
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Gate to even ISO weeks (biweekly)
+        if: github.event_name == 'schedule'
+        run: |
+          week=$(date -u +%V)
+          if [ $((week % 2)) -ne 0 ]; then
+            echo "ISO week $week is odd - not a release week"
+            exit 78
+          fi
+
+      - name: Skip when no commits since the last release tag
+        id: delta
+        run: |
+          last=$(git tag --list 'gns3-bpf-registry-v*' --sort=-creatordate | head -1)
+          if [ -z "$last" ]; then
+            # No release tag yet: treat the repository as changed so the first tag lands.
+            count=1
+          else
+            count=$(git rev-list "$last..HEAD" --count)
+          fi
+          echo "last=${last:-none} commits=$count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Tag and release
+        if: steps.delta.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="gns3-bpf-registry-v$(date -u +%Y.%m.%d)"
+          if git tag --list "$name" | grep -q .; then
+            echo "$name already exists - at most one tag per day"
+            exit 78
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "$name" -m "Release $name"
+          git push origin "$name"
+          gh release create "$name" --title "$name" --generate-notes
