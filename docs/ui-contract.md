@@ -8,7 +8,7 @@ anyone counting bytes.
 
 A live prototype of this contract ships from this repository as the
 BPF Expression Visual Calculator:
-<https://gns3.github.io/gns3-bpf-registry/> (three files:
+<https://bpf.gns3.net> (three files:
 `prototype/index.html` for markup and logic, `prototype/i18n.js` for
 UI-chrome strings, `prototype/overlay.js` for per-protocol UI data;
 deployed by `.github/workflows/pages.yml`).
