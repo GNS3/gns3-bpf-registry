@@ -30,7 +30,7 @@ The web UI uses the same entry files and the golden vectors as the cross-languag
 
 ## Visual calculator
 
-**<https://gns3.github.io/gns3-bpf-registry/>** — the BPF Expression Visual Calculator, a live prototype of the layer-stack filter builder specified in [docs/ui-contract.md](docs/ui-contract.md):
+**<https://bpf.gns3.net>** — the BPF Expression Visual Calculator, a live prototype of the layer-stack filter builder specified in [docs/ui-contract.md](docs/ui-contract.md):
 
 - protocol bricks are stacked like Lego from a palette grouped by encapsulation family (link / network / transport / tunnel / application);
 - every header renders as the textbook RFC diagram: a 32-bit word grid derived purely from each field's `offset`/`mask` (fields never wrap mid-field; wide fields get their own row);
