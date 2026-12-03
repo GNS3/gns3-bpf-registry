@@ -46,7 +46,7 @@ jobs:
 
           labels="${labels#,}"
           if [ -n "$labels" ]; then
-            gh pr edit "$pr" --repo "$repo" --add-labels "$labels"
+            gh pr edit "$pr" --repo "$repo" --add-label "$labels"
           else
             echo "No path rules matched - leaving the PR unlabeled (release notes: Other Changes)"
           fi
